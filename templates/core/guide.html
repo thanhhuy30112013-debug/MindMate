@@ -1,0 +1,685 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}MindGuide — Khám phá thế giới tâm lý học{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==================================================
+   MINDGUIDE - MAIN PAGE
+================================================== */
+
+.guide-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+/* HERO */
+
+.guide-hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 75px 24px 60px;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.guide-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #918575;
+    margin-bottom: 22px;
+}
+
+.guide-hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1.05;
+    font-weight: 500;
+    color: #40372f;
+    margin: 0 0 25px;
+}
+
+.guide-hero h1 span {
+    color: #a08e79;
+    font-style: italic;
+}
+
+.guide-intro {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #756b60;
+    max-width: 620px;
+}
+
+/* ORBIT */
+
+.guide-orbit {
+    position: relative;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit-main {
+    width: 225px;
+    height: 225px;
+    border-radius: 50%;
+    background: #e8e0d4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(75,63,50,.10);
+    position: relative;
+    z-index: 2;
+    animation: orbitFloat 5s ease-in-out infinite;
+}
+
+.orbit-main-inner {
+    width: 182px;
+    height: 182px;
+    border-radius: 50%;
+    border: 1px solid rgba(95,82,67,.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit-main small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #82776a;
+    margin-bottom: 10px;
+}
+
+.orbit-main strong {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    color: #4a4037;
+}
+
+.orbit-dot {
+    position: absolute;
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #51483f;
+    background: #ddd6ca;
+    border: 5px solid #f7f4ee;
+    box-shadow: 0 8px 25px rgba(75,63,50,.08);
+}
+
+.dot-1 { top: 8px; left: 22%; }
+.dot-2 { top: 55px; right: 10%; }
+.dot-3 { bottom: 34px; right: 18%; }
+.dot-4 { bottom: 10px; left: 20%; }
+.dot-5 { top: 48%; left: 4%; transform: translateY(-50%); }
+
+@keyframes orbitFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* CONTENT */
+
+.guide-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.guide-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.section-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #998b7b;
+    margin-bottom: 10px;
+}
+
+.guide-section-head h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: #443b33;
+    margin: 0;
+}
+
+.section-note {
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #81786f;
+}
+
+/* TOPIC GRID */
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.guide-card {
+    position: relative;
+    min-height: 255px;
+    padding: 30px;
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 22px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: .3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.guide-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 45px rgba(75,63,50,.11);
+    border-color: #d6ccbd;
+}
+
+.guide-card::after {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    right: -70px;
+    bottom: -75px;
+    background: #eee8de;
+    opacity: .65;
+    transition: .4s ease;
+}
+
+.guide-card:hover::after {
+    transform: scale(1.3);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+}
+
+.card-number {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: #a09587;
+}
+
+.card-arrow {
+    width: 37px;
+    height: 37px;
+    border: 1px solid #ddd4c8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #766b60;
+    font-size: 17px;
+    transition: .3s ease;
+}
+
+.guide-card:hover .card-arrow {
+    transform: rotate(-45deg);
+    background: #eee8de;
+}
+
+.card-body {
+    position: relative;
+    z-index: 1;
+    max-width: 510px;
+}
+
+.card-body h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 500;
+    color: #443b33;
+    margin: 0 0 10px;
+}
+
+.card-subtitle {
+    font-size: 13px;
+    font-style: italic;
+    color: #93887c;
+    margin-bottom: 12px;
+}
+
+.card-description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #746c63;
+    margin: 0;
+}
+
+.guide-card.featured {
+    background: #e8e2d7;
+    border-color: #ddd4c7;
+}
+
+.guide-card.featured::after {
+    background: #d8d0c2;
+}
+
+/* CLOSING */
+
+.guide-note {
+    margin-top: 60px;
+    padding: 48px 40px;
+    border-radius: 24px;
+    background: #e3ddd2;
+    text-align: center;
+    border: 1px solid #d9d0c3;
+}
+
+.guide-note-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #81776b;
+    margin-bottom: 17px;
+}
+
+.guide-note h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #4a4037;
+    max-width: 720px;
+    margin: 0 auto 16px;
+    line-height: 1.3;
+}
+
+.guide-note p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #766e65;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .guide-hero {
+        grid-template-columns: 1fr;
+        padding-top: 50px;
+    }
+
+    .guide-orbit {
+        min-height: 290px;
+    }
+
+    .guide-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .guide-hero {
+        padding: 45px 18px 35px;
+    }
+
+    .guide-content {
+        padding: 0 18px;
+    }
+
+    .guide-hero h1 {
+        font-size: 45px;
+    }
+
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-card {
+        min-height: 235px;
+        padding: 25px;
+    }
+
+    .guide-section-head h2 {
+        font-size: 29px;
+    }
+
+    .guide-note {
+        padding: 35px 22px;
+    }
+
+    .guide-note h2 {
+        font-size: 26px;
+    }
+
+    .orbit-main {
+        width: 190px;
+        height: 190px;
+    }
+
+    .orbit-main-inner {
+        width: 155px;
+        height: 155px;
+    }
+
+    .dot-1 { left: 10%; }
+    .dot-2 { right: 4%; }
+    .dot-3 { right: 8%; }
+    .dot-4 { left: 8%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit-main {
+        animation: none;
+    }
+
+    .guide-card,
+    .card-arrow {
+        transition: none;
+    }
+}
+</style>
+
+
+<div class="guide-page">
+
+    <!-- HERO -->
+    <section class="guide-hero">
+
+        <div>
+            <span class="guide-label">MINDMATE · MINDGUIDE</span>
+
+            <h1>
+                Khám phá<br>
+                thế giới <span>tâm lý học.</span>
+            </h1>
+
+            <p class="guide-intro">
+                Tâm lý học không chỉ nói về những vấn đề "không ổn".
+                Nó còn giúp chúng ta hiểu cách con người suy nghĩ,
+                cảm nhận, hành động và thay đổi qua từng giai đoạn của cuộc sống.
+            </p>
+        </div>
+
+        <div class="guide-orbit">
+
+            <div class="orbit-main">
+                <div class="orbit-main-inner">
+                    <small>UNDERSTAND</small>
+                    <strong>Your Mind</strong>
+                </div>
+            </div>
+
+            <div class="orbit-dot dot-1">01</div>
+            <div class="orbit-dot dot-2">02</div>
+            <div class="orbit-dot dot-3">03</div>
+            <div class="orbit-dot dot-4">04</div>
+            <div class="orbit-dot dot-5">05</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOPICS -->
+    <main class="guide-content">
+
+        <div class="guide-section-head">
+
+            <div>
+                <div class="section-kicker">EXPLORE YOUR MIND</div>
+                <h2>10 cánh cửa để bắt đầu</h2>
+            </div>
+
+            <p class="section-note">
+                Bạn có thể bắt đầu từ bất kỳ chủ đề nào.
+                Mỗi chủ đề là một góc nhìn khác nhau để hiểu con người
+                và cả chính mình.
+            </p>
+
+        </div>
+
+
+        <div class="guide-grid">
+
+            <!-- 01 -->
+            <a href="{% url 'guide_social' %}" class="guide-card featured">
+                <div class="card-top">
+                    <span class="card-number">01</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Tâm lý học xã hội & hành vi</h3>
+                    <div class="card-subtitle">"Tại sao chúng ta thay đổi khi ở giữa người khác?"</div>
+                    <p class="card-description">
+                        Tìm hiểu về ảnh hưởng xã hội, áp lực bạn bè,
+                        sự tuân thủ, hành vi đám đông, định kiến,
+                        bắt nạt và cách môi trường xung quanh tác động
+                        đến lựa chọn của mỗi người.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 02 -->
+            <a href="{% url 'guide_psychoanalysis' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">02</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Phân tâm học & thế giới vô thức</h3>
+                    <div class="card-subtitle">"Có bao nhiêu điều trong tâm trí mà ta không nhận ra?"</div>
+                    <p class="card-description">
+                        Khám phá những ý tưởng về vô thức, cơ chế phòng vệ,
+                        Id – Ego – Superego và những ảnh hưởng lịch sử
+                        của Freud, Jung và các nhà phân tâm học.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 03 -->
+            <a href="{% url 'guide_cognitive' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">03</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Tâm lý học nhận thức</h3>
+                    <div class="card-subtitle">"Bộ não xử lý thế giới xung quanh như thế nào?"</div>
+                    <p class="card-description">
+                        Từ trí nhớ, sự chú ý, ngôn ngữ đến tư duy,
+                        ra quyết định và những thiên kiến nhận thức
+                        có thể khiến chúng ta nhìn thế giới theo
+                        những cách rất khác nhau.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 04 -->
+            <a href="{% url 'guide_gestalt' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">04</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Tâm lý học Gestalt</h3>
+                    <div class="card-subtitle">"Tại sao chúng ta nhìn một tổng thể trước từng phần?"</div>
+                    <p class="card-description">
+                        Tìm hiểu cách con người tổ chức và nhận diện
+                        thế giới qua các nguyên lý như hình – nền,
+                        gần nhau, tương đồng, liên tục và sự hoàn chỉnh.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 05 -->
+            <a href="{% url 'guide_brain' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">05</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Não trái, não phải</h3>
+                    <div class="card-subtitle">"Sự thật & những hiểu lầm phổ biến"</div>
+                    <p class="card-description">
+                        Não bộ có sự chuyên biệt hóa chức năng,
+                        nhưng câu chuyện "người não trái – người não phải"
+                        thường bị đơn giản hóa quá mức. Cùng phân biệt
+                        khoa học và những điều chỉ là hiểu lầm.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 06 -->
+            <a href="{% url 'guide_emotion' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">06</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Cảm xúc & tính cách</h3>
+                    <div class="card-subtitle">"Vì sao mỗi người lại phản ứng khác nhau?"</div>
+                    <p class="card-description">
+                        Từ vui, buồn, sợ hãi, tức giận đến hướng nội,
+                        hướng ngoại và những đặc điểm tính cách.
+                        Hiểu cảm xúc không có nghĩa là phải kiểm soát
+                        hay loại bỏ tất cả cảm xúc của mình.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 07 -->
+            <a href="{% url 'guide_dreams' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">07</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Giấc mơ</h3>
+                    <div class="card-subtitle">"Điều gì thực sự xảy ra khi chúng ta ngủ?"</div>
+                    <p class="card-description">
+                        Tìm hiểu về giấc mơ dưới góc nhìn của não bộ,
+                        giấc ngủ và trí nhớ, đồng thời khám phá
+                        những cách giải thích khác nhau từ Freud,
+                        Jung đến nghiên cứu hiện đại.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 08 -->
+            <a href="{% url 'guide_mental_health' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">08</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Khi tâm lý không ổn</h3>
+                    <div class="card-subtitle">"Nếu một ngày mình cảm thấy mình không ổn thì sao?"</div>
+                    <p class="card-description">
+                        Phân biệt những khó khăn tâm lý thường gặp
+                        với tình trạng kéo dài và ảnh hưởng đến cuộc sống.
+                        Quan trọng nhất: biết khi nào nên tìm kiếm
+                        sự hỗ trợ từ người đáng tin cậy hoặc chuyên gia.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 09 -->
+            <a href="{% url 'guide_humanistic' %}" class="guide-card">
+                <div class="card-top">
+                    <span class="card-number">09</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Tâm lý học nhân văn</h3>
+                    <div class="card-subtitle">"Con người có thể trở thành phiên bản nào của chính mình?"</div>
+                    <p class="card-description">
+                        Khám phá nhu cầu, giá trị cá nhân, self-concept,
+                        sự chấp nhận bản thân và quá trình phát triển
+                        con người qua góc nhìn của Maslow và Carl Rogers.
+                    </p>
+                </div>
+            </a>
+
+
+            <!-- 10 -->
+            <a href="{% url 'guide_development' %}" class="guide-card featured">
+                <div class="card-top">
+                    <span class="card-number">10</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="card-body">
+                    <h3>Tâm lý học phát triển</h3>
+                    <div class="card-subtitle">"Chúng ta thay đổi như thế nào khi lớn lên?"</div>
+                    <p class="card-description">
+                        Từ tuổi thơ đến tuổi thiếu niên và trưởng thành,
+                        con người thay đổi về nhận thức, cảm xúc,
+                        quan hệ xã hội và cách nhìn nhận bản thân.
+                    </p>
+                </div>
+            </a>
+
+        </div>
+
+
+        <!-- CLOSING NOTE -->
+        <section class="guide-note">
+
+            <div class="guide-note-label">A LITTLE THOUGHT</div>
+
+            <h2>
+                Hiểu tâm lý không phải để gắn nhãn cho con người.
+                Mà để nhìn họ với nhiều chiều sâu hơn.
+            </h2>
+
+            <p>
+                Tâm lý học không biến mọi suy nghĩ hay hành vi thành một
+                "cái nhãn". Nó cho chúng ta thêm góc nhìn để đặt câu hỏi,
+                quan sát và hiểu bản thân cũng như những người xung quanh
+                một cách cẩn thận hơn.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

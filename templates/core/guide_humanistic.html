@@ -1,0 +1,623 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Tâm lý học nhân văn | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 09</div>
+
+        <h1>Tâm lý học<br>nhân văn</h1>
+
+        <p>
+            Điều gì khiến một người muốn phát triển bản thân?
+            Liệu con người có thể chủ động lựa chọn hướng đi
+            cho cuộc đời mình? Tâm lý học nhân văn tìm hiểu
+            những câu hỏi đó thông qua giá trị, tiềm năng
+            và nhu cầu của mỗi cá nhân.
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Tâm lý học nhân văn là gì?</h2>
+
+            <p>
+                Tâm lý học nhân văn (Humanistic Psychology) là một
+                trường phái tâm lý học phát triển mạnh vào giữa
+                thế kỷ XX, nhấn mạnh giá trị, trải nghiệm chủ quan,
+                quyền lựa chọn và tiềm năng phát triển của con người.
+            </p>
+
+            <p>
+                Trường phái này quan tâm đến cách mỗi cá nhân
+                nhìn nhận bản thân, tìm kiếm ý nghĩa cuộc sống
+                và hướng đến việc phát triển những khả năng
+                của chính mình.
+            </p>
+
+            <p>
+                Tâm lý học nhân văn xuất hiện trong bối cảnh
+                các nhà nghiên cứu muốn mở rộng cách tiếp cận
+                tâm lý học, bên cạnh những trường phái tập trung
+                vào hành vi quan sát được hoặc các quá trình vô thức.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Một ý tưởng trung tâm của tâm lý học nhân văn:
+                    con người không chỉ là sản phẩm của hoàn cảnh,
+                    mà còn có khả năng nhận thức, lựa chọn
+                    và tham gia vào quá trình phát triển bản thân.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>02. Những quan điểm cốt lõi</h2>
+
+            <div class="guide-concept">
+                <h3>Giá trị và phẩm giá con người</h3>
+
+                <p>
+                    Mỗi cá nhân đều có giá trị riêng và xứng đáng
+                    được tôn trọng. Một người không nên bị đánh giá
+                    hoàn toàn thông qua điểm số, thành tích
+                    hoặc những sai lầm trong quá khứ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Trải nghiệm chủ quan</h3>
+
+                <p>
+                    Cùng một sự kiện có thể mang ý nghĩa rất khác nhau
+                    đối với từng người. Vì vậy, muốn hiểu một cá nhân,
+                    cần quan tâm đến cách họ cảm nhận và diễn giải
+                    những gì đang xảy ra.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Quyền lựa chọn và trách nhiệm</h3>
+
+                <p>
+                    Con người có khả năng đưa ra lựa chọn
+                    và chịu trách nhiệm đối với hành động của mình,
+                    dù những lựa chọn đó luôn chịu ảnh hưởng
+                    từ hoàn cảnh và các giới hạn thực tế.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Tiềm năng phát triển</h3>
+
+                <p>
+                    Con người có thể học hỏi, thay đổi,
+                    khám phá khả năng mới và xây dựng
+                    những mục tiêu có ý nghĩa đối với bản thân.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>03. Tháp nhu cầu Maslow</h2>
+
+            <p>
+                Abraham Maslow đề xuất một mô hình về các nhu cầu
+                của con người, thường được trình bày dưới dạng
+                tháp nhu cầu (Hierarchy of Needs).
+            </p>
+
+            <div class="guide-concept">
+                <h3>1. Nhu cầu sinh lý (Physiological Needs)</h3>
+
+                <p>
+                    Bao gồm những nhu cầu cơ bản để duy trì sự sống
+                    như ăn uống, nghỉ ngơi, ngủ và các điều kiện
+                    sinh lý thiết yếu.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>2. Nhu cầu an toàn (Safety Needs)</h3>
+
+                <p>
+                    Liên quan đến cảm giác được bảo vệ,
+                    sự ổn định và môi trường sống an toàn.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>3. Nhu cầu tình cảm và thuộc về
+                    (Love and Belonging Needs)</h3>
+
+                <p>
+                    Bao gồm nhu cầu được yêu thương,
+                    kết nối với gia đình, bạn bè
+                    và trở thành một phần của cộng đồng.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>4. Nhu cầu được tôn trọng
+                    (Esteem Needs)</h3>
+
+                <p>
+                    Liên quan đến lòng tự trọng, cảm giác
+                    được công nhận, được tôn trọng
+                    và nhận thức về năng lực của bản thân.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>5. Nhu cầu thể hiện bản thân
+                    (Self-Actualization)</h3>
+
+                <p>
+                    Là xu hướng phát triển những tiềm năng,
+                    khả năng và giá trị riêng của mỗi người.
+                    Đây có thể là quá trình theo đuổi mục tiêu,
+                    sáng tạo hoặc thực hiện những điều
+                    mà cá nhân cho là có ý nghĩa.
+                </p>
+            </div>
+
+            <div class="guide-highlight">
+                <p>
+                    Lưu ý: Tháp nhu cầu là mô hình lý thuyết có ảnh hưởng
+                    lớn, nhưng không phải quy luật cứng nhắc.
+                    Các nhu cầu có thể xuất hiện đồng thời
+                    và không phải ai cũng trải qua chúng
+                    theo cùng một thứ tự.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Tự hiện thực hóa bản thân</h2>
+
+            <p>
+                Tự hiện thực hóa (Self-Actualization) là một khái niệm
+                quan trọng trong tâm lý học nhân văn, đặc biệt
+                trong lý thuyết của Abraham Maslow.
+            </p>
+
+            <p>
+                Khái niệm này nói đến quá trình một người phát triển
+                những tiềm năng của mình và hướng đến cuộc sống
+                phù hợp với năng lực, giá trị và mục tiêu cá nhân.
+            </p>
+
+            <div class="guide-example">
+                <h3>Ví dụ trong học tập</h3>
+
+                <p>
+                    Một học sinh yêu thích sinh học có thể chủ động
+                    tìm hiểu thêm về cơ thể người, tham gia
+                    các hoạt động nghiên cứu khoa học
+                    và xây dựng mục tiêu học tập lâu dài.
+                </p>
+
+                <p>
+                    Điều quan trọng không chỉ là thành tích,
+                    mà còn là quá trình khám phá và phát triển
+                    khả năng của bản thân.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Ví dụ trong cuộc sống</h3>
+
+                <p>
+                    Một người có thể lựa chọn học vẽ,
+                    chơi nhạc cụ hoặc tham gia hoạt động cộng đồng
+                    vì đó là những việc mang lại ý nghĩa
+                    và giúp họ phát triển bản thân.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>05. Quan điểm của Carl Rogers</h2>
+
+            <p>
+                Carl Rogers là một trong những nhân vật tiêu biểu
+                của tâm lý học nhân văn. Ông đặc biệt quan tâm
+                đến cách con người nhìn nhận bản thân
+                và vai trò của môi trường hỗ trợ trong quá trình
+                phát triển tâm lý.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Khái niệm về bản thân (Self-Concept)</h3>
+
+                <p>
+                    Đây là cách một người nhận thức và đánh giá
+                    về chính mình, bao gồm những suy nghĩ
+                    về đặc điểm, khả năng, giá trị
+                    và vị trí của bản thân.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Sự chấp nhận tích cực vô điều kiện
+                    (Unconditional Positive Regard)</h3>
+
+                <p>
+                    Rogers nhấn mạnh tầm quan trọng của việc
+                    được tôn trọng và chấp nhận như một con người,
+                    ngay cả khi một người mắc sai lầm
+                    hoặc có những điểm chưa hoàn thiện.
+                </p>
+
+                <p>
+                    Chấp nhận một người không có nghĩa là đồng tình
+                    với mọi hành vi của họ. Ta có thể tôn trọng
+                    một cá nhân nhưng vẫn góp ý và đặt giới hạn
+                    đối với những hành động không phù hợp.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Sự đồng cảm (Empathy)</h3>
+
+                <p>
+                    Là khả năng cố gắng hiểu thế giới nội tâm
+                    và cảm xúc của người khác từ góc nhìn
+                    của chính họ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Tính chân thực (Congruence)</h3>
+
+                <p>
+                    Là sự nhất quán và chân thật trong cách
+                    một người nhận thức, trải nghiệm và thể hiện
+                    bản thân trong mối quan hệ với người khác.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>06. Những nhà nghiên cứu tiêu biểu</h2>
+
+            <div class="guide-person">
+                <strong>Abraham Maslow (1908–1970)</strong>
+
+                <p>
+                    Nhà tâm lý học người Mỹ, nổi tiếng với tháp nhu cầu
+                    và khái niệm tự hiện thực hóa.
+                    Ông nghiên cứu những yếu tố thúc đẩy con người
+                    phát triển và đạt được tiềm năng của mình.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Carl Rogers (1902–1987)</strong>
+
+                <p>
+                    Nhà tâm lý học người Mỹ, có đóng góp quan trọng
+                    trong việc phát triển liệu pháp lấy thân chủ làm trung tâm
+                    (Person-Centered Therapy).
+                    Ông nhấn mạnh sự đồng cảm, chân thực
+                    và chấp nhận tích cực trong mối quan hệ hỗ trợ.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Rollo May (1909–1994)</strong>
+
+                <p>
+                    Nhà tâm lý học hiện sinh người Mỹ,
+                    quan tâm đến tự do, trách nhiệm,
+                    ý nghĩa cuộc sống và những lựa chọn
+                    mà con người phải đối diện.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>07. Tâm lý học nhân văn trong đời sống</h2>
+
+            <div class="guide-example">
+                <h3>Trong giáo dục</h3>
+
+                <p>
+                    Thay vì chỉ đánh giá học sinh bằng điểm số,
+                    giáo viên có thể quan tâm đến sở thích,
+                    năng lực, khó khăn và mục tiêu riêng của từng em.
+                </p>
+
+                <p>
+                    Môi trường học tập tôn trọng sự khác biệt
+                    có thể giúp học sinh tự tin khám phá
+                    và phát triển khả năng.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong gia đình</h3>
+
+                <p>
+                    Khi con mắc lỗi, cha mẹ có thể phân biệt
+                    giữa việc đánh giá hành vi và đánh giá
+                    giá trị của một con người.
+                    Việc lắng nghe và hướng dẫn thường có ích hơn
+                    việc chỉ trích hoặc gắn nhãn.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong tình bạn</h3>
+
+                <p>
+                    Một người bạn tốt không nhất thiết phải
+                    luôn đồng ý với chúng ta.
+                    Điều quan trọng là biết lắng nghe,
+                    tôn trọng sự khác biệt và góp ý một cách chân thành.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong phát triển bản thân</h3>
+
+                <p>
+                    Mỗi người có thể xây dựng những mục tiêu
+                    phù hợp với giá trị và năng lực của mình,
+                    thay vì chỉ chạy theo kỳ vọng
+                    hoặc sự so sánh với người khác.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>08. Những đóng góp và giới hạn</h2>
+
+            <h3>Đóng góp</h3>
+
+            <p>
+                Tâm lý học nhân văn góp phần đưa trải nghiệm chủ quan,
+                phẩm giá và tiềm năng phát triển của con người
+                trở thành những chủ đề quan trọng trong tâm lý học.
+            </p>
+
+            <p>
+                Những tư tưởng của trường phái này cũng có ảnh hưởng
+                đến giáo dục, tư vấn tâm lý và các phương pháp
+                hỗ trợ lấy con người làm trung tâm.
+            </p>
+
+            <h3>Giới hạn</h3>
+
+            <p>
+                Một số khái niệm như tự hiện thực hóa khá rộng
+                và khó đo lường chính xác bằng các phương pháp
+                nghiên cứu thực nghiệm.
+            </p>
+
+            <p>
+                Ngoài ra, việc nhấn mạnh lựa chọn cá nhân
+                đôi khi chưa phản ánh đầy đủ ảnh hưởng của
+                điều kiện kinh tế, xã hội, văn hóa
+                và những giới hạn mà mỗi người phải đối mặt.
+            </p>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Bạn không cần phải trở thành người giỏi nhất,
+                nổi bật nhất hay giống với hình mẫu của bất kỳ ai
+                để chứng minh giá trị của mình.
+            </p>
+
+            <p>
+                Có thể hôm nay bạn vẫn chưa biết mình thực sự
+                yêu thích điều gì, muốn trở thành ai
+                hoặc phù hợp với con đường nào.
+                Điều đó hoàn toàn bình thường.
+            </p>
+
+            <p>
+                Hãy cho bản thân cơ hội thử nghiệm,
+                mắc sai lầm, học hỏi và khám phá.
+                Phát triển bản thân không phải là hành trình
+                tìm kiếm một phiên bản hoàn hảo,
+                mà là quá trình hiểu rõ hơn về con người
+                mà bạn muốn trở thành.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,653 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Cảm xúc & Tính cách | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 06</div>
+
+        <h1>Cảm xúc &<br>Tính cách</h1>
+
+        <p>
+            Vì sao chúng ta vui, buồn, tức giận hay lo lắng?
+            Tại sao mỗi người lại có cách phản ứng khác nhau
+            trước cùng một tình huống? Hãy khám phá mối liên hệ
+            giữa cảm xúc, tính cách và cách con người nhìn nhận thế giới.
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Cảm xúc là gì?</h2>
+
+            <p>
+                Cảm xúc (Emotion) là những phản ứng tâm lý và sinh lý
+                xuất hiện khi con người tiếp nhận, đánh giá một sự kiện
+                hoặc trải nghiệm có ý nghĩa đối với bản thân.
+            </p>
+
+            <p>
+                Cảm xúc không chỉ thể hiện qua cảm giác bên trong
+                mà còn có thể ảnh hưởng đến suy nghĩ, biểu cảm khuôn mặt,
+                hoạt động cơ thể và hành vi.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Cảm xúc không đơn thuần là phản ứng nhất thời.
+                    Chúng còn tham gia vào quá trình ghi nhớ,
+                    ra quyết định, giao tiếp và thích nghi với môi trường.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>02. Những thành phần của cảm xúc</h2>
+
+            <p>
+                Một trải nghiệm cảm xúc thường bao gồm nhiều thành phần
+                có liên hệ với nhau. Các nhà tâm lý học có thể phân tích
+                chúng theo những cách khác nhau.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Trải nghiệm chủ quan (Subjective Experience)</h3>
+
+                <p>
+                    Đây là cảm giác mà mỗi người tự nhận biết,
+                    chẳng hạn như vui vẻ, thất vọng, hồi hộp,
+                    lo lắng hoặc nhẹ nhõm.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Phản ứng sinh lý (Physiological Response)</h3>
+
+                <p>
+                    Cảm xúc có thể đi kèm với những thay đổi trong cơ thể
+                    như nhịp tim, nhịp thở, mức độ căng cơ và hoạt động
+                    của hệ thần kinh tự chủ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Biểu hiện hành vi (Behavioral Expression)</h3>
+
+                <p>
+                    Cảm xúc có thể được thể hiện thông qua nét mặt,
+                    giọng nói, tư thế và cách con người phản ứng
+                    với những người xung quanh.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Đánh giá nhận thức (Cognitive Appraisal)</h3>
+
+                <p>
+                    Con người thường đánh giá ý nghĩa của một tình huống
+                    trước hoặc trong khi trải nghiệm cảm xúc.
+                    Cách đánh giá khác nhau có thể dẫn đến phản ứng
+                    cảm xúc khác nhau.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>03. Một số cảm xúc cơ bản</h2>
+
+            <p>
+                Các nhà nghiên cứu đã đề xuất nhiều cách phân loại
+                cảm xúc. Một số mô hình thường nhắc đến những cảm xúc
+                như vui vẻ, buồn bã, sợ hãi, tức giận, ngạc nhiên
+                và ghê sợ.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Vui vẻ (Happiness)</h3>
+
+                <p>
+                    Thường xuất hiện khi con người trải nghiệm
+                    điều tích cực, đạt được mục tiêu hoặc cảm thấy
+                    được kết nối với người khác.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Buồn bã (Sadness)</h3>
+
+                <p>
+                    Có thể xuất hiện khi con người mất đi điều
+                    quan trọng, thất vọng hoặc phải đối mặt
+                    với một trải nghiệm không mong muốn.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Sợ hãi (Fear)</h3>
+
+                <p>
+                    Là phản ứng trước nguy cơ hoặc mối đe dọa
+                    mà con người cảm nhận được. Nó có thể giúp
+                    chúng ta thận trọng và tìm cách bảo vệ bản thân.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Tức giận (Anger)</h3>
+
+                <p>
+                    Có thể xuất hiện khi con người cảm thấy bị đối xử
+                    không công bằng, bị cản trở hoặc ranh giới cá nhân
+                    bị xâm phạm.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Ngạc nhiên (Surprise)</h3>
+
+                <p>
+                    Thường xuất hiện khi một sự kiện xảy ra khác
+                    với dự đoán ban đầu của chúng ta.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Ghê sợ (Disgust)</h3>
+
+                <p>
+                    Có thể xuất hiện trước những thứ gây cảm giác
+                    khó chịu hoặc bị xem là có nguy cơ gây hại.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Điều hòa cảm xúc</h2>
+
+            <p>
+                Điều hòa cảm xúc (Emotion Regulation) là quá trình
+                con người nhận biết, theo dõi và điều chỉnh cách
+                cảm xúc xuất hiện, được trải nghiệm hoặc biểu hiện.
+            </p>
+
+            <p>
+                Điều hòa cảm xúc không có nghĩa là phải loại bỏ
+                cảm xúc tiêu cực. Mục tiêu là hiểu điều mình đang
+                trải qua và lựa chọn cách phản ứng phù hợp hơn.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Nhận diện cảm xúc</h3>
+
+                <p>
+                    Thử gọi tên cảm xúc đang xuất hiện:
+                    mình đang thất vọng, lo lắng, tức giận
+                    hay đang cảm thấy quá tải?
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Tạm dừng trước khi phản ứng</h3>
+
+                <p>
+                    Khi cảm xúc trở nên mạnh, việc dành một khoảng
+                    thời gian để bình tĩnh có thể giúp chúng ta
+                    tránh đưa ra quyết định vội vàng.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Thay đổi góc nhìn</h3>
+
+                <p>
+                    Hãy thử xem xét tình huống từ nhiều khía cạnh
+                    thay vì chỉ dựa vào suy nghĩ đầu tiên xuất hiện.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Tìm kiếm sự hỗ trợ</h3>
+
+                <p>
+                    Trò chuyện với người đáng tin cậy có thể giúp
+                    chúng ta nhìn nhận vấn đề rõ ràng hơn.
+                    Không nhất thiết phải tự giải quyết mọi chuyện
+                    một mình.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>05. Tính cách là gì?</h2>
+
+            <p>
+                Tính cách (Personality) là tập hợp những khuynh hướng
+                tương đối ổn định trong suy nghĩ, cảm xúc và hành vi
+                của một cá nhân.
+            </p>
+
+            <p>
+                Tính cách góp phần tạo nên sự khác biệt giữa mỗi người.
+                Tuy nhiên, nó không phải một đặc điểm bất biến:
+                con người vẫn có thể thay đổi và phát triển
+                thông qua trải nghiệm, môi trường và quá trình học tập.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Hướng nội không đồng nghĩa với nhút nhát.
+                    Hướng ngoại cũng không có nghĩa là lúc nào
+                    cũng vui vẻ hoặc thích giao tiếp.
+                    Tính cách của mỗi người thường phức tạp
+                    hơn một nhãn phân loại đơn giản.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>06. Mô hình Big Five – Năm yếu tố tính cách</h2>
+
+            <p>
+                Big Five (Five-Factor Model) là một trong những
+                mô hình được sử dụng rộng rãi trong nghiên cứu
+                tâm lý học nhân cách.
+            </p>
+
+            <div class="guide-concept">
+                <h3>1. Cởi mở với trải nghiệm (Openness)</h3>
+
+                <p>
+                    Thể hiện xu hướng tò mò, yêu thích khám phá,
+                    tiếp nhận ý tưởng mới và quan tâm đến nghệ thuật
+                    hoặc những trải nghiệm khác biệt.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>2. Tận tâm (Conscientiousness)</h3>
+
+                <p>
+                    Liên quan đến tính kỷ luật, khả năng tổ chức,
+                    trách nhiệm và xu hướng lập kế hoạch
+                    trước khi hành động.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>3. Hướng ngoại (Extraversion)</h3>
+
+                <p>
+                    Thể hiện mức độ năng động, chủ động giao tiếp
+                    và xu hướng tìm kiếm sự tương tác xã hội.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>4. Dễ chịu (Agreeableness)</h3>
+
+                <p>
+                    Liên quan đến sự hợp tác, lòng trắc ẩn,
+                    sự quan tâm và cách một người đối xử
+                    với những người xung quanh.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>5. Nhạy cảm với cảm xúc tiêu cực
+                    (Neuroticism)</h3>
+
+                <p>
+                    Thể hiện xu hướng trải nghiệm những cảm xúc
+                    như lo lắng, căng thẳng hoặc dễ bị tác động
+                    bởi các tình huống gây áp lực.
+                </p>
+            </div>
+
+            <p>
+                Mỗi yếu tố được xem như một phổ liên tục.
+                Một người có thể có mức độ cao, thấp hoặc trung bình
+                ở từng yếu tố, thay vì bị chia thành những nhóm
+                tính cách hoàn toàn tách biệt.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>07. Những nhà tâm lý học tiêu biểu</h2>
+
+            <div class="guide-person">
+                <strong>Paul Ekman (1934–)</strong>
+
+                <p>
+                    Nhà tâm lý học nổi tiếng với các nghiên cứu
+                    về biểu cảm khuôn mặt và cảm xúc.
+                    Công trình của ông góp phần thúc đẩy nghiên cứu
+                    về cách cảm xúc được biểu hiện và nhận diện.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>William James (1842–1910)</strong>
+
+                <p>
+                    Nhà tâm lý học và triết học người Mỹ,
+                    có nhiều đóng góp cho tâm lý học hiện đại.
+                    Ông đặc biệt quan tâm đến mối quan hệ giữa
+                    trải nghiệm cảm xúc và những thay đổi sinh lý.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Paul Costa và Robert McCrae</strong>
+
+                <p>
+                    Hai nhà nghiên cứu có đóng góp quan trọng
+                    trong việc phát triển và nghiên cứu mô hình
+                    Năm yếu tố tính cách (Big Five).
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>James Gross (1958–)</strong>
+
+                <p>
+                    Nhà tâm lý học nổi bật với các nghiên cứu
+                    về điều hòa cảm xúc, đặc biệt là cách con người
+                    điều chỉnh trải nghiệm và biểu hiện cảm xúc.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>08. Cảm xúc và tính cách trong đời sống</h2>
+
+            <div class="guide-example">
+                <h3>Trong học tập</h3>
+
+                <p>
+                    Khi nhận được điểm số thấp, một học sinh có thể
+                    cảm thấy thất vọng và muốn bỏ cuộc.
+                    Một học sinh khác có thể xem đó là cơ hội
+                    để nhận ra phần kiến thức mình chưa hiểu.
+                    Cách đánh giá tình huống có thể ảnh hưởng
+                    đến cảm xúc và hành động tiếp theo.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong tình bạn</h3>
+
+                <p>
+                    Khi một người bạn không trả lời tin nhắn,
+                    chúng ta có thể nghĩ rằng họ đang giận mình.
+                    Nhưng cũng có thể họ đang bận hoặc chưa có thời gian
+                    phản hồi. Việc xem xét nhiều khả năng giúp hạn chế
+                    những hiểu lầm không cần thiết.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong giao tiếp</h3>
+
+                <p>
+                    Một người ít nói trong nhóm không nhất thiết
+                    là người thiếu tự tin. Họ có thể cần thêm thời gian
+                    để suy nghĩ hoặc đơn giản là thích lắng nghe hơn.
+                    Không nên đánh giá toàn bộ tính cách của một người
+                    chỉ qua một hành vi.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>09. Một số điều dễ bị hiểu sai</h2>
+
+            <div class="guide-concept">
+                <h3>Cảm xúc tiêu cực không phải lúc nào cũng xấu</h3>
+
+                <p>
+                    Buồn bã, lo lắng hay tức giận đều có thể mang
+                    thông tin về nhu cầu, giới hạn hoặc điều đang
+                    khiến chúng ta quan tâm. Điều cần học là cách
+                    nhận diện và phản ứng phù hợp.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Không có một kiểu tính cách tốt nhất</h3>
+
+                <p>
+                    Mỗi đặc điểm tính cách đều có thể mang lại
+                    lợi thế trong một số hoàn cảnh và tạo ra
+                    thách thức trong những hoàn cảnh khác.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Tính cách không quyết định toàn bộ tương lai</h3>
+
+                <p>
+                    Con người có thể học cách giao tiếp,
+                    hợp tác, quản lý cảm xúc và phát triển
+                    những kỹ năng mới. Những khuynh hướng hiện tại
+                    không phải giới hạn cố định của bản thân.
+                </p>
+            </div>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Có những ngày bạn cảm thấy vui vẻ, nhưng cũng có ngày
+                bạn dễ buồn bã hoặc mất kiên nhẫn hơn bình thường.
+                Điều đó không khiến bạn trở thành một con người
+                thiếu ổn định hay khó hiểu.
+            </p>
+
+            <p>
+                Học cách hiểu cảm xúc không có nghĩa là lúc nào
+                cũng phải kiểm soát được chúng. Đôi khi, bước đầu tiên
+                chỉ đơn giản là thừa nhận mình đang cảm thấy thế nào
+                và tìm một cách lành mạnh để đối diện với điều đó.
+            </p>
+
+            <p>
+                Bạn không cần phải ép mình trở thành một kiểu người
+                nhất định. Hiểu bản thân là hành trình khám phá,
+                không phải cuộc thi để đạt được một nhãn tính cách
+                hoàn hảo.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}

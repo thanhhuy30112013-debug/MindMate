@@ -1,0 +1,233 @@
+{% extends "core/base.html" %}
+
+{% block title %}Home | MINDMATE{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="home-hero">
+
+    <div class="home-hero-background"></div>
+
+    <div class="home-hero-content">
+
+        <span class="home-eyebrow">
+            ✦ A SPACE FOR YOUR MIND
+        </span>
+
+        <h1>
+            Your mind is a world.<br>
+            <span>Let's explore it.</span>
+        </h1>
+
+        <p>
+            Chào mừng đến với MINDMATE – không gian dành cho
+            việc khám phá tâm lý, tìm hiểu bản thân và mở rộng
+            kiến thức về sức khỏe tinh thần.
+        </p>
+
+        <div class="home-hero-buttons">
+
+            <a href="{% url 'library' %}" class="home-btn-primary">
+                Explore MindLibrary
+                <span>→</span>
+            </a>
+
+            <a href="{% url 'guide' %}" class="home-btn-secondary">
+                Discover MindGuide
+            </a>
+
+        </div>
+
+        <div class="home-hero-note">
+            <span class="home-note-line"></span>
+            LEARN · UNDERSTAND · GROW
+        </div>
+
+    </div>
+
+
+    <div class="home-hero-decoration">
+
+        <div class="home-orbit orbit-one"></div>
+        <div class="home-orbit orbit-two"></div>
+
+        <div class="home-orbit-center">
+            <span>✧</span>
+        </div>
+
+        <div class="home-floating-card floating-card-one">
+            <span>🧠</span>
+            <p>Understand</p>
+        </div>
+
+        <div class="home-floating-card floating-card-two">
+            <span>🌱</span>
+            <p>Grow</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTRODUCTION ================= -->
+
+<section class="home-introduction">
+
+    <div class="home-section-label">
+        <span>01</span>
+        ABOUT MINDMATE
+    </div>
+
+    <div class="home-intro-layout">
+
+        <div class="home-intro-title">
+
+            <h2>
+                A little space<br>
+                to understand <span>more.</span>
+            </h2>
+
+        </div>
+
+        <div class="home-intro-description">
+
+            <p>
+                MINDMATE được xây dựng với mong muốn mang đến
+                một không gian kiến thức gần gũi, nơi học sinh
+                có thể tiếp cận những thông tin hữu ích về tâm lý
+                và sức khỏe tinh thần.
+            </p>
+
+            <p>
+                Bởi hiểu bản thân không phải là đích đến,
+                mà là một hành trình luôn tiếp diễn.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="home-features">
+
+    <div class="home-section-heading">
+
+        <div class="home-section-label">
+            <span>02</span>
+            EXPLORE MINDMATE
+        </div>
+
+        <h2>
+            Discover your own <span>path.</span>
+        </h2>
+
+        <p>
+            Hai không gian, hai cách tiếp cận,
+            cùng hướng đến việc hiểu rõ hơn về thế giới nội tâm.
+        </p>
+
+    </div>
+
+
+    <div class="home-feature-grid">
+
+        <!-- MINDLIBRARY -->
+
+        <a href="{% url 'library' %}" class="home-feature-card feature-library">
+
+            <div class="home-feature-top">
+
+                <span class="home-feature-number">
+                    01 / LIBRARY
+                </span>
+
+                <span class="home-feature-icon">
+                    📚
+                </span>
+
+            </div>
+
+            <div class="home-feature-content">
+
+                <h3>MindLibrary</h3>
+
+                <p>
+                    Khám phá những cuốn sách về văn học,
+                    tâm lý học và các kiến thức liên quan
+                    đến sức khỏe tinh thần.
+                </p>
+
+                <span class="home-feature-link">
+                    Explore books <span>↗</span>
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- MINDGUIDE -->
+
+        <a href="{% url 'guide' %}" class="home-feature-card feature-guide">
+
+            <div class="home-feature-top">
+
+                <span class="home-feature-number">
+                    02 / KNOWLEDGE
+                </span>
+
+                <span class="home-feature-icon">
+                    🧠
+                </span>
+
+            </div>
+
+            <div class="home-feature-content">
+
+                <h3>MindGuide</h3>
+
+                <p>
+                    Tìm hiểu về cảm xúc, căng thẳng,
+                    các mối quan hệ và cách chăm sóc
+                    sức khỏe tinh thần.
+                </p>
+
+                <span class="home-feature-link">
+                    Discover more <span>↗</span>
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= QUOTE ================= -->
+
+<section class="home-quote">
+
+    <div class="home-quote-symbol">“</div>
+
+    <p>
+        Understanding yourself is the beginning
+        of understanding the world.
+    </p>
+
+    <span>
+        MINDMATE · YOUR MIND. YOUR WORLD.
+    </span>
+
+</section>
+
+
+{% endblock %}

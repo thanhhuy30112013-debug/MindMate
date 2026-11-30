@@ -1,0 +1,156 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ book.title }} | MindLibrary{% endblock %}
+
+{% block content %}
+
+<section class="book-detail-page">
+
+    <a href="{% url 'library' %}" class="book-back-link">
+        ← Quay lại MindLibrary
+    </a>
+
+
+    <div class="book-detail-layout">
+
+
+        <!-- ==================================================
+             LEFT — BOOK COVER
+        ================================================== -->
+
+        <div class="book-detail-cover">
+
+            <div class="book-detail-cover-inner">
+
+                <span class="book-detail-category">
+                    {{ book.category }}
+                </span>
+
+                <h1>
+                    {{ book.title }}
+                </h1>
+
+                <p>
+                    {{ book.author }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================================
+             RIGHT — BOOK INFORMATION
+        ================================================== -->
+
+        <div class="book-detail-content">
+
+            <span class="book-detail-label">
+                MINDLIBRARY · BOOK
+            </span>
+
+            <h1>
+                {{ book.title }}
+            </h1>
+
+            <p class="book-detail-author">
+                {{ book.author }}
+            </p>
+
+
+            <!-- GIỚI THIỆU -->
+
+            <div class="book-detail-section">
+
+                <h2>
+                    Giới thiệu
+                </h2>
+
+                <p>
+                    {{ book.intro }}
+                </p>
+
+            </div>
+
+
+            <!-- LỜI TÁC GIẢ -->
+
+            <div class="book-detail-section">
+
+                <h2>
+                    Về tác giả
+                </h2>
+
+                <p>
+                    {{ book.author_words }}
+                </p>
+
+            </div>
+
+
+            <!-- CHỦ ĐỀ -->
+
+            <div class="book-detail-section">
+
+                <h2>
+                    Những chủ đề chính
+                </h2>
+
+                <div class="book-themes">
+
+                    {% for theme in book.themes %}
+
+                    <span class="book-theme">
+                        {{ theme }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ĐỌC SÁCH -->
+
+            <div class="book-reading-box">
+
+                <h2>
+                    Đọc sách
+                </h2>
+
+                {% if book.reading_link %}
+
+                <p>
+                    Bạn có thể mở nguồn sách được cung cấp
+                    từ trang này.
+                </p>
+
+                <a
+                    href="{{ book.reading_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="book-read-button">
+
+                    Mở sách →
+
+                </a>
+
+                {% else %}
+
+                <p>
+                    Link sách sẽ được bổ sung sau.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

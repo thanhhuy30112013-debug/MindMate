@@ -1,0 +1,725 @@
+{% extends "core/base.html" %}
+
+{% block title %}Sách nghiên cứu | MINDMATE{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ================================
+   RESEARCH LIBRARY
+================================ */
+
+.research-page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 55px 25px 90px;
+    color: #303b48;
+}
+
+/* HERO */
+
+.research-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 55px;
+    margin-bottom: 55px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #e4eceb, #e8edf1 55%, #e9e6f0);
+}
+
+.research-hero::after {
+    content: "RESEARCH";
+    position: absolute;
+    right: -15px;
+    bottom: -30px;
+    font-size: 100px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: rgba(55, 80, 91, 0.055);
+}
+
+.research-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.research-eyebrow {
+    color: #718b8a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.research-hero h1 {
+    color: #344c55;
+    font-family: Georgia, serif;
+    font-size: 43px;
+    margin: 18px 0;
+}
+
+.research-hero h1 span {
+    color: #718e89;
+}
+
+.research-hero p {
+    max-width: 620px;
+    color: #708087;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.research-hero-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    color: #849b98;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.research-hero-line span {
+    display: inline-block;
+    width: 38px;
+    height: 1px;
+    background: #849b98;
+}
+
+/* BACK BUTTON */
+
+.research-back {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #758b89;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.research-back:hover {
+    color: #344c55;
+}
+
+/* SECTION HEADING */
+
+.research-section-heading {
+    margin-bottom: 30px;
+}
+
+.research-section-label {
+    color: #7c9994;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.research-section-heading h2 {
+    color: #344c55;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.research-section-heading h2 span {
+    color: #7d9a95;
+}
+
+.research-section-heading p {
+    color: #829096;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* GRID */
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+
+.research-card {
+    display: block;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e7ebeb;
+    border-radius: 17px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s ease;
+}
+
+.research-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(49, 70, 78, 0.10);
+    border-color: #d5e0de;
+}
+
+/* COVER */
+
+.research-cover {
+    height: 205px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.research-cover::before {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+}
+
+.research-cover::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+}
+
+.research-number {
+    position: absolute;
+    top: 16px;
+    left: 17px;
+    z-index: 2;
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.research-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 65px;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.10));
+    transition: 0.3s;
+}
+
+.research-card:hover .research-icon {
+    transform: scale(1.12) rotate(-4deg);
+}
+
+/* INDIVIDUAL COLORS */
+
+.research-card:nth-child(1) .research-cover {
+    background: linear-gradient(135deg, #405d78, #849db5);
+}
+
+.research-card:nth-child(2) .research-cover {
+    background: linear-gradient(135deg, #678b78, #b2c9a7);
+}
+
+.research-card:nth-child(3) .research-cover {
+    background: linear-gradient(135deg, #776c9c, #b7a9d1);
+}
+
+.research-card:nth-child(4) .research-cover {
+    background: linear-gradient(135deg, #a66c45, #d6a777);
+}
+
+.research-card:nth-child(5) .research-cover {
+    background: linear-gradient(135deg, #397d80, #8eb9b2);
+}
+
+.research-card:nth-child(6) .research-cover {
+    background: linear-gradient(135deg, #626b79, #aab3bd);
+}
+
+.research-card:nth-child(7) .research-cover {
+    background: linear-gradient(135deg, #53616b, #9ba8aa);
+}
+
+.research-card:nth-child(8) .research-cover {
+    background: linear-gradient(135deg, #4f7887, #a0bdc3);
+}
+
+.research-card:nth-child(9) .research-cover {
+    background: linear-gradient(135deg, #658c91, #b2c9c1);
+}
+
+.research-card:nth-child(10) .research-cover {
+    background: linear-gradient(135deg, #9b6c70, #d3a7a0);
+}
+
+/* CARD INFO */
+
+.research-info {
+    padding: 20px;
+}
+
+.research-category {
+    display: inline-block;
+    margin-bottom: 11px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #edf3f1;
+    color: #708d87;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.research-info h3 {
+    min-height: 48px;
+    color: #354650;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.research-author {
+    min-height: 38px;
+    color: #879398;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 17px;
+}
+
+.research-read {
+    display: inline-block;
+    color: #668c85;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.research-card:hover .research-read {
+    color: #365c55;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .research-page {
+        padding: 30px 17px 60px;
+    }
+
+    .research-hero {
+        padding: 42px 22px;
+    }
+
+    .research-hero h1 {
+        font-size: 32px;
+    }
+
+    .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .research-cover {
+        height: 150px;
+    }
+
+    .research-icon {
+        font-size: 48px;
+    }
+
+    .research-info {
+        padding: 13px;
+    }
+
+    .research-info h3 {
+        font-size: 14px;
+    }
+}
+
+</style>
+
+
+<main class="research-page">
+
+
+    <a href="{% url 'library' %}" class="research-back">
+        ← Quay lại MindLibrary
+    </a>
+
+
+    <section class="research-hero">
+
+        <div class="research-hero-content">
+
+            <span class="research-eyebrow">
+                MINDMATE · RESEARCH LIBRARY
+            </span>
+
+            <h1>
+                Sách <span>nghiên cứu.</span>
+            </h1>
+
+            <p>
+                Không gian lưu trữ các giáo trình, tài liệu
+                và công trình nghiên cứu về tâm lý học,
+                hành vi, xã hội và sức khỏe tinh thần.
+            </p>
+
+            <div class="research-hero-line">
+                <span></span>
+                RESEARCH · LEARN · DISCOVER
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="research-books">
+
+        <div class="research-section-heading">
+
+            <span class="research-section-label">
+                01 · RESEARCH COLLECTION
+            </span>
+
+            <h2>
+                Khám phá các tài liệu <span>nghiên cứu.</span>
+            </h2>
+
+            <p>
+                Mười tài liệu được tuyển chọn để hỗ trợ
+                việc tìm hiểu sâu hơn về tâm lý học
+                và các lĩnh vực liên quan.
+            </p>
+
+        </div>
+
+
+        <div class="research-grid">
+
+
+            <!-- 01 -->
+
+            <a href="{% url 'research_book_detail' %}?id=1"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">01</span>
+                    <div class="research-icon">🧠</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        PSYCHOLOGY · TEXTBOOK
+                    </span>
+
+                    <h3>Giáo trình Tâm lý học đại cương</h3>
+
+                    <p class="research-author">
+                        Nguyễn Quang Uẩn (chủ biên)
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 02 -->
+
+            <a href="{% url 'research_book_detail' %}?id=2"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">02</span>
+                    <div class="research-icon">🌱</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        DEVELOPMENTAL PSYCHOLOGY
+                    </span>
+
+                    <h3>Giáo trình Tâm lý học phát triển</h3>
+
+                    <p class="research-author">
+                        Dương Thị Diệu Hoa (chủ biên)
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 03 -->
+
+            <a href="{% url 'research_book_detail' %}?id=3"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">03</span>
+                    <div class="research-icon">💡</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        CREATIVITY
+                    </span>
+
+                    <h3>Giáo trình Tâm lí học sáng tạo</h3>
+
+                    <p class="research-author">
+                        Huỳnh Văn Sơn
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 04 -->
+
+            <a href="{% url 'research_book_detail' %}?id=4"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">04</span>
+                    <div class="research-icon">🔄</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        HABITS · BEHAVIOR
+                    </span>
+
+                    <h3>Sức mạnh của thói quen</h3>
+
+                    <p class="research-author">
+                        Charles Duhigg
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 05 -->
+
+            <a href="{% url 'research_book_detail' %}?id=5"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">05</span>
+                    <div class="research-icon">⚖️</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        BEHAVIORAL ECONOMICS
+                    </span>
+
+                    <h3>Phi lý trí</h3>
+
+                    <p class="research-author">
+                        Dan Ariely
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 06 -->
+
+            <a href="{% url 'research_book_detail' %}?id=6"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">06</span>
+                    <div class="research-icon">👤</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        BEHAVIORAL PSYCHOLOGY
+                    </span>
+
+                    <h3>Tâm lý học hành vi</h3>
+
+                    <p class="research-author">
+                        Khương Nguy
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 07 -->
+
+            <a href="{% url 'research_book_detail' %}?id=7"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">07</span>
+                    <div class="research-icon">👥</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        SOCIAL PSYCHOLOGY
+                    </span>
+
+                    <h3>Tâm lí học đám đông</h3>
+
+                    <p class="research-author">
+                        Gustave Le Bon
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 08 -->
+
+            <a href="{% url 'research_book_detail' %}?id=8"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">08</span>
+                    <div class="research-icon">🌐</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        SOCIAL PSYCHOLOGY
+                    </span>
+
+                    <h3>Tâm lý học xã hội</h3>
+
+                    <p class="research-author">
+                        C. George Boeree
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 09 -->
+
+            <a href="{% url 'research_book_detail' %}?id=9"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">09</span>
+                    <div class="research-icon">🏫</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        SCHOOL PSYCHOLOGY
+                    </span>
+
+                    <h3>
+                        Tâm lý học đường: Thực hành tốt khi làm việc trong nhà trường
+                    </h3>
+
+                    <p class="research-author">
+                        Trần Thành Nam & Nguyễn Phương Hồng Ngọc
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 10 -->
+
+            <a href="{% url 'research_book_detail' %}?id=10"
+               class="research-card">
+
+                <div class="research-cover">
+                    <span class="research-number">10</span>
+                    <div class="research-icon">❤️</div>
+                </div>
+
+                <div class="research-info">
+
+                    <span class="research-category">
+                        PSYCHOSOCIAL SUPPORT
+                    </span>
+
+                    <h3>
+                        Tài liệu hướng dẫn Hỗ trợ tâm lý xã hội (PSS)
+                    </h3>
+
+                    <p class="research-author">
+                        INEE
+                    </p>
+
+                    <span class="research-read">
+                        Xem tài liệu ↗
+                    </span>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

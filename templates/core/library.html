@@ -1,0 +1,516 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}MindLibrary | MINDMATE{% endblock %}
+
+{% block content %}
+
+<style>
+.mindlibrary {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 55px 25px 90px;
+    color: #34312f;
+}
+
+/* HERO */
+
+.mindlibrary-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 25px;
+    margin-bottom: 45px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #f4eae0, #eee8e5 55%, #e9e5ed);
+}
+
+.mindlibrary-hero::before {
+    content: "BOOKS";
+    position: absolute;
+    right: -15px;
+    bottom: -35px;
+    font-size: 115px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: rgba(115, 91, 81, 0.055);
+}
+
+.mindlibrary-hero .eyebrow {
+    color: #94776c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.mindlibrary-hero h1 {
+    color: #493c38;
+    font-family: Georgia, serif;
+    font-size: 43px;
+    margin: 15px 0;
+}
+
+.mindlibrary-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #82716a;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* NAVIGATION */
+
+.library-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.library-category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.library-category-btn {
+    border: 1px solid #e5dcd5;
+    background: #fffdfb;
+    color: #79665d;
+    padding: 11px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.library-category-btn:hover,
+.library-category-btn.active {
+    background: #80675d;
+    color: white;
+    border-color: #80675d;
+}
+
+.library-search-box input {
+    width: 260px;
+    max-width: 100%;
+    padding: 12px 18px;
+    border: 1px solid #e5dcd5;
+    border-radius: 30px;
+    outline: none;
+    background: #fffdfb;
+    color: #493c38;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.library-search-box input:focus {
+    border-color: #a68a7d;
+    box-shadow: 0 0 0 3px rgba(166, 138, 125, 0.12);
+}
+
+/* SECTION */
+
+.library-section-heading {
+    margin: 45px 0 25px;
+}
+
+.library-section-heading .section-label {
+    color: #a18a7e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.library-section-heading h2 {
+    color: #493c38;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.library-section-heading p {
+    color: #8c7d75;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* BOOK GRID */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 25px;
+}
+
+/* BOOK CARD */
+
+.book-card {
+    display: block;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee8e3;
+    border-radius: 17px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(75, 57, 48, 0.11);
+    border-color: #e1d4ca;
+}
+
+/* BOOK COVER */
+
+.book-cover {
+    height: 235px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #617b86, #a7b9b7);
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #f7f3ef;
+    position: relative;
+    z-index: 2;
+}
+
+.book-cover-icon {
+    position: absolute;
+    font-size: 65px;
+    opacity: 0.65;
+}
+
+.book-card:hover .book-cover-icon {
+    transform: scale(1.12);
+    transition: 0.3s;
+}
+
+/* BOOK INFO */
+
+.book-info {
+    padding: 20px;
+}
+
+.book-category {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 11px;
+    border-radius: 20px;
+    background: #f3eee9;
+    color: #94796b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.book-info h3 {
+    min-height: 48px;
+    color: #453a35;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.book-author {
+    color: #94867e;
+    font-size: 12px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.book-read {
+    display: inline-block;
+    color: #9b7868;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.book-card:hover .book-read {
+    color: #604a40;
+}
+
+/* EMPTY MESSAGE */
+
+.library-empty {
+    display: none;
+    text-align: center;
+    padding: 45px 20px;
+    color: #92847b;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .mindlibrary {
+        padding: 30px 17px 60px;
+    }
+
+    .mindlibrary-hero {
+        padding: 45px 18px;
+    }
+
+    .mindlibrary-hero h1 {
+        font-size: 32px;
+    }
+
+    .library-navigation {
+        align-items: stretch;
+    }
+
+    .library-search-box input {
+        width: 100%;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .book-cover {
+        height: 165px;
+    }
+
+    .book-info {
+        padding: 13px;
+    }
+
+    .book-info h3 {
+        font-size: 14px;
+    }
+}
+</style>
+
+
+<main class="mindlibrary">
+
+    <!-- HERO -->
+
+    <section class="mindlibrary-hero">
+
+        <div class="eyebrow">
+            MINDMATE · KNOWLEDGE SPACE
+        </div>
+
+        <h1>MindLibrary</h1>
+
+        <p>
+            Một không gian đọc và khám phá tri thức,
+            nơi những trang sách mở ra góc nhìn mới về con người,
+            tâm lý và cuộc sống.
+        </p>
+
+    </section>
+
+
+    <!-- NAVIGATION -->
+
+    <section class="library-navigation">
+
+        <div class="library-category-list">
+
+            <button class="library-category-btn active"
+                    data-category="all">
+                Tất cả
+            </button>
+
+            <button class="library-category-btn"
+                    data-category="literature-psychology">
+                Văn học + Tâm lý học
+            </button>
+
+            <a href="{% url 'research' %}"
+               class="library-category-btn">
+                Sách nghiên cứu →
+            </a>
+
+        </div>
+
+        <div class="library-search-box">
+
+            <input
+                type="text"
+                id="librarySearch"
+                placeholder="Tìm kiếm sách hoặc tác giả..."
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOK SECTION -->
+
+    <section id="literatureSection">
+
+        <div class="library-section-heading">
+
+            <span class="section-label">
+                THE WORLD OF BOOKS
+            </span>
+
+            <h2>Văn học + Tâm lý học</h2>
+
+            <p>
+                Những tác phẩm văn học và sách tâm lý
+                giúp khám phá thế giới nội tâm con người.
+            </p>
+
+        </div>
+
+
+        <!-- TỰ ĐỘNG HIỂN THỊ SÁCH TỪ VIEWS.PY -->
+
+        <div class="book-grid" id="bookGrid">
+
+            {% for book_id, book in books.items %}
+
+            <a href="{% url 'book_detail' book_id %}"
+               class="book-card"
+               data-category="literature-psychology">
+
+                <div class="book-cover">
+
+                    {% if book.cover %}
+                    <img
+                        src="{% static book.cover %}"
+                        alt="Bìa sách {{ book.title }}"
+                        onerror="this.style.display='none';"
+                    >
+                    {% endif %}
+
+                    <span class="book-cover-icon">📖</span>
+
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-category">
+                        {{ book.category|default:"VĂN HỌC + TÂM LÝ HỌC" }}
+                    </span>
+
+                    <h3>{{ book.title }}</h3>
+
+                    <div class="book-author">
+                        {{ book.author }}
+                    </div>
+
+                    <span class="book-read">
+                        Khám phá sách →
+                    </span>
+
+                </div>
+
+            </a>
+
+            {% empty %}
+
+            <p>Hiện chưa có sách trong thư viện.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="library-empty" id="libraryEmpty">
+            Không tìm thấy sách phù hợp.
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("librarySearch");
+
+    const categoryButtons = document.querySelectorAll(
+        ".library-category-btn[data-category]"
+    );
+
+    const bookCards = document.querySelectorAll(".book-card");
+
+    const emptyMessage = document.getElementById("libraryEmpty");
+
+    let selectedCategory = "all";
+
+
+    function filterBooks() {
+
+        const keyword = searchInput.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        bookCards.forEach(function (card) {
+
+            const content = card.innerText.toLowerCase();
+
+            const category = card.dataset.category;
+
+            const matchesSearch = content.includes(keyword);
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+
+                card.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        emptyMessage.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+
+    categoryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            categoryButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            selectedCategory = button.dataset.category;
+
+            filterBooks();
+
+        });
+
+    });
+
+
+    searchInput.addEventListener("input", filterBooks);
+
+});
+</script>
+
+{% endblock %}

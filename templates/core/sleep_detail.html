@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+
+{% block title %}Sleep & Mental Well-being | MINDMATE{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <span class="section-tag">MINDGUIDE / SLEEP</span>
+    <h1>Sleep & <span>Well-being</span></h1>
+    <p>The connection between sleep and mental health.</p>
+</section>
+
+<section class="guide-section">
+
+    <div class="guide-reminder">
+        <h2>1. Vì sao giấc ngủ quan trọng?</h2>
+        <p>
+            Giấc ngủ giúp cơ thể phục hồi, hỗ trợ hoạt động
+            của não bộ, củng cố trí nhớ và điều hòa cảm xúc.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>2. Giấc ngủ và cảm xúc</h2>
+        <p>
+            Thiếu ngủ có thể khiến con người khó tập trung,
+            dễ cáu gắt và gặp khó khăn hơn trong việc
+            kiểm soát cảm xúc.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>3. Xây dựng thói quen ngủ tốt</h2>
+        <p>
+            Duy trì giờ ngủ tương đối ổn định, tạo không gian
+            nghỉ ngơi yên tĩnh và hạn chế sử dụng thiết bị
+            điện tử ngay trước giờ ngủ.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>4. Cân bằng học tập và nghỉ ngơi</h2>
+        <p>
+            Sắp xếp thời gian học tập hợp lý, xen kẽ các khoảng
+            nghỉ và duy trì hoạt động thể chất phù hợp.
+        </p>
+    </div>
+
+    <a href="{% url 'guide' %}" class="btn btn-primary">← Back to MindGuide</a>
+
+</section>
+
+{% endblock %}

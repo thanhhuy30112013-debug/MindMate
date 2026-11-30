@@ -1,0 +1,262 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ book.title }} | MINDMATE{% endblock %}
+
+{% block content %}
+
+<style>
+.research-detail {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 25px 80px;
+}
+
+.research-back {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: #777;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.research-back:hover {
+    color: #8b6bb1;
+}
+
+.research-detail-header {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 55px;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.research-detail-cover {
+    min-height: 370px;
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #e9e1f2;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.10);
+}
+
+.research-detail-cover .number {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.55);
+}
+
+.research-detail-cover .icon {
+    font-size: 85px;
+    text-align: center;
+}
+
+.research-detail-cover .cover-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.6);
+}
+
+.research-detail-category {
+    color: #9273b5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.research-detail-info h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.25;
+    margin: 15px 0;
+    color: #292536;
+}
+
+.research-detail-author {
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.research-detail-description {
+    color: #666;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.research-detail-section {
+    background: #fff;
+    border: 1px solid #eee9f3;
+    border-radius: 18px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.research-detail-section h2 {
+    font-size: 22px;
+    color: #30283b;
+    margin-bottom: 20px;
+}
+
+.research-detail-section p {
+    color: #666;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.research-highlight-list {
+    padding-left: 22px;
+    color: #666;
+    line-height: 2.2;
+}
+
+.research-source {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 25px;
+    background: #8c70ad;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.research-source:hover {
+    background: #72558f;
+    transform: translateY(-2px);
+}
+
+.research-note {
+    font-size: 13px;
+    color: #999;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    .research-detail-header {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .research-detail-cover {
+        min-height: 280px;
+    }
+
+    .research-detail-section {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="research-detail">
+
+    <a href="{% url 'research' %}" class="research-back">
+        ← Quay lại Sách nghiên cứu
+    </a>
+
+
+    <section class="research-detail-header">
+
+        <div class="research-detail-cover">
+
+            <span class="number">
+                RESEARCH BOOK {{ book_id }}
+            </span>
+
+            <div class="icon">
+                {{ book.icon }}
+            </div>
+
+            <span class="cover-label">
+                MINDMATE · RESEARCH LIBRARY
+            </span>
+
+        </div>
+
+
+        <div class="research-detail-info">
+
+            <span class="research-detail-category">
+                {{ book.category }}
+            </span>
+
+            <h1>
+                {{ book.title }}
+            </h1>
+
+            <p class="research-detail-author">
+                Tác giả: {{ book.author }}
+            </p>
+
+            <div class="research-detail-description">
+                {{ book.description|linebreaks }}
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="research-detail-section">
+
+        <h2>Giới thiệu tài liệu</h2>
+
+        <p>{{ book.description }}</p>
+
+    </section>
+
+
+    <section class="research-detail-section">
+
+        <h2>Nội dung trọng tâm</h2>
+
+        <ul class="research-highlight-list">
+
+            {% for item in book.highlights %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+
+    <section class="research-detail-section">
+
+        <h2>Nguồn tài liệu</h2>
+
+        <p>
+            MINDMATE cung cấp đường dẫn đến nguồn tài liệu tham khảo
+            để người đọc có thể tiếp tục tìm hiểu.
+        </p>
+
+        {% if book.link %}
+
+            <a href="{{ book.link }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="research-source">
+
+                {{ book.link_label|default:"Mở tài liệu" }} ↗
+
+            </a>
+
+        {% else %}
+
+            <p class="research-note">
+                Đường dẫn tài liệu đang được cập nhật.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

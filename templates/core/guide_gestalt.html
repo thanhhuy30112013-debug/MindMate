@@ -1,0 +1,475 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Tâm lý học Gestalt | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 04</div>
+
+        <h1>Tâm lý học Gestalt</h1>
+
+        <p>
+            Tại sao khi nhìn một bức tranh, chúng ta thường nhận ra
+            hình dạng tổng thể trước khi chú ý đến từng chi tiết?
+            Tại sao những vật thể đặt gần nhau lại dễ được xem là
+            thuộc cùng một nhóm? Gestalt nghiên cứu cách tâm trí
+            tổ chức những gì chúng ta nhìn thấy và cảm nhận.
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Tâm lý học Gestalt là gì?</h2>
+
+            <p>
+                Tâm lý học Gestalt (Gestalt Psychology) là một trường phái
+                tâm lý học xuất hiện tại Đức vào đầu thế kỷ XX.
+                Trường phái này nghiên cứu cách con người tổ chức
+                thông tin cảm giác thành những cấu trúc có ý nghĩa.
+            </p>
+
+            <p>
+                Từ "Gestalt" trong tiếng Đức có thể được hiểu là
+                hình dạng, cấu trúc hoặc một chỉnh thể có tổ chức.
+                Các nhà tâm lý học Gestalt cho rằng khi nhận thức,
+                con người không chỉ tiếp nhận từng yếu tố riêng lẻ
+                mà còn tổ chức chúng thành một tổng thể.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Một ý tưởng nổi tiếng của Gestalt:
+                    "The whole is other than the sum of its parts" —
+                    tổng thể có những đặc tính không thể hiểu đầy đủ
+                    chỉ bằng cách xem xét từng phần riêng biệt.
+                </p>
+            </div>
+
+            <p>
+                Trường phái này có ảnh hưởng lớn đến nghiên cứu tri giác,
+                nhận thức, thiết kế, nghệ thuật và cách con người
+                hiểu các cấu trúc trong môi trường xung quanh.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>02. Những nguyên lý Gestalt quan trọng</h2>
+
+            <div class="guide-concept">
+                <h3>Nguyên lý gần nhau (Proximity)</h3>
+
+                <p>
+                    Những yếu tố nằm gần nhau thường được não bộ
+                    nhận thức như một nhóm hoặc có liên hệ với nhau.
+                </p>
+
+                <p>
+                    Ví dụ: Trên một trang web, các dòng chữ được đặt
+                    gần một tiêu đề thường được hiểu là nội dung
+                    thuộc về tiêu đề đó.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Nguyên lý tương đồng (Similarity)</h3>
+
+                <p>
+                    Những yếu tố có đặc điểm giống nhau như màu sắc,
+                    hình dạng hoặc kích thước thường được nhận thức
+                    là thuộc cùng một nhóm.
+                </p>
+
+                <p>
+                    Ví dụ: Trong một bảng biểu, những ô có cùng màu
+                    thường được người xem hiểu là đại diện cho
+                    cùng một loại thông tin.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Nguyên lý khép kín (Closure)</h3>
+
+                <p>
+                    Khi một hình ảnh chưa hoàn chỉnh, tâm trí có xu hướng
+                    tổ chức những phần còn thiếu để nhận ra một hình dạng
+                    tương đối hoàn chỉnh.
+                </p>
+
+                <p>
+                    Ví dụ: Một hình tròn bị khuyết một đoạn vẫn có thể
+                    được chúng ta nhận diện là hình tròn.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Nguyên lý liên tục (Good Continuation)</h3>
+
+                <p>
+                    Con người thường có xu hướng nhận thức những đường nét
+                    hoặc yếu tố được sắp xếp liên tục như một đường đi
+                    hoặc một cấu trúc thống nhất.
+                </p>
+
+                <p>
+                    Ví dụ: Khi hai đường thẳng giao nhau, chúng ta thường
+                    nhìn chúng như hai đường tiếp tục chạy qua nhau,
+                    thay vì những đoạn ngắn rời rạc.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Nguyên lý hình – nền (Figure-Ground)</h3>
+
+                <p>
+                    Khi nhìn một khung cảnh, chúng ta thường phân biệt
+                    một đối tượng nổi bật (hình) với phần còn lại
+                    đóng vai trò nền.
+                </p>
+
+                <p>
+                    Ví dụ: Khi đọc chữ trên giấy, chữ thường được nhận
+                    thức là hình, còn bề mặt giấy là nền.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Nguyên lý đồng hướng (Common Fate)</h3>
+
+                <p>
+                    Những yếu tố cùng chuyển động theo một hướng thường
+                    được nhận thức là có liên hệ với nhau.
+                </p>
+
+                <p>
+                    Ví dụ: Một nhóm chim cùng bay về một hướng thường
+                    được chúng ta nhìn nhận như một nhóm thống nhất.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>03. Những nhà nghiên cứu tiêu biểu</h2>
+
+            <div class="guide-person">
+                <strong>Max Wertheimer (1880–1943)</strong>
+
+                <p>
+                    Một trong những người sáng lập trường phái Gestalt.
+                    Ông nghiên cứu hiện tượng chuyển động biểu kiến
+                    (Phi phenomenon), góp phần đặt nền móng cho
+                    tâm lý học tri giác.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Wolfgang Köhler (1887–1967)</strong>
+
+                <p>
+                    Nhà tâm lý học Gestalt nổi tiếng với những nghiên cứu
+                    về học tập thông qua sự thấu hiểu (Insight Learning).
+                    Ông cho rằng việc giải quyết vấn đề đôi khi xuất hiện
+                    khi cá thể nhận ra mối quan hệ giữa các yếu tố.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Kurt Koffka (1886–1941)</strong>
+
+                <p>
+                    Một trong những nhân vật quan trọng giúp phát triển
+                    và truyền bá các nguyên lý Gestalt.
+                    Ông có nhiều đóng góp trong nghiên cứu tri giác
+                    và sự phát triển tâm lý.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Insight Learning – Học tập qua sự thấu hiểu</h2>
+
+            <p>
+                Một khái niệm nổi bật trong nghiên cứu Gestalt là
+                Insight Learning. Đây là kiểu học tập trong đó
+                người giải quyết vấn đề bất ngờ nhận ra mối quan hệ
+                giữa các thành phần của tình huống.
+            </p>
+
+            <div class="guide-example">
+                <h3>Ví dụ trong học tập</h3>
+
+                <p>
+                    Một học sinh gặp khó khăn khi giải một bài toán.
+                    Sau khi thử nhiều cách, bạn ấy nhận ra có thể
+                    kết hợp hai kiến thức đã học để giải quyết vấn đề.
+                    Khoảnh khắc nhận ra mối liên hệ ấy chính là
+                    một ví dụ về sự thấu hiểu.
+                </p>
+            </div>
+
+            <p>
+                Điều này cho thấy học tập không chỉ là ghi nhớ
+                hoặc lặp lại thông tin. Việc hiểu mối quan hệ giữa
+                các yếu tố cũng đóng vai trò rất quan trọng.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>05. Gestalt trong đời sống hiện đại</h2>
+
+            <div class="guide-example">
+                <h3>Trong thiết kế website</h3>
+
+                <p>
+                    Các nút có màu sắc giống nhau thường được dùng
+                    cho những hành động cùng loại. Khoảng cách giữa
+                    các thành phần giúp người dùng hiểu được nội dung
+                    nào thuộc về cùng một nhóm.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong nghệ thuật và nhiếp ảnh</h3>
+
+                <p>
+                    Nghệ sĩ có thể sử dụng hình – nền, sự tương đồng
+                    hoặc nguyên lý khép kín để tạo ra bố cục
+                    khiến người xem chú ý đến một đối tượng nhất định.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong giao tiếp</h3>
+
+                <p>
+                    Con người thường đặt một hành động vào bối cảnh
+                    chung để hiểu ý nghĩa của nó. Một câu nói có thể
+                    mang ý nghĩa khác nhau tùy vào hoàn cảnh,
+                    mối quan hệ và những thông tin xung quanh.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>06. Ý nghĩa và giới hạn của Gestalt</h2>
+
+            <p>
+                Các nguyên lý Gestalt giúp giải thích nhiều cách
+                con người tổ chức và nhận thức thông tin thị giác.
+                Chúng cũng trở thành nền tảng hữu ích trong thiết kế,
+                nghệ thuật và nghiên cứu nhận thức.
+            </p>
+
+            <p>
+                Tuy nhiên, những nguyên lý này không phải quy tắc
+                tuyệt đối áp dụng giống nhau trong mọi tình huống.
+                Cách chúng ta nhận thức còn chịu ảnh hưởng của
+                kinh nghiệm, bối cảnh, mục tiêu và sự chú ý.
+            </p>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Thế giới xung quanh không chỉ là tập hợp những vật thể
+                riêng lẻ. Chúng ta luôn tìm cách kết nối, sắp xếp
+                và tạo ý nghĩa cho những gì mình nhìn thấy.
+            </p>
+
+            <p>
+                Gestalt nhắc chúng ta rằng đôi khi muốn hiểu một vấn đề,
+                cần nhìn rộng hơn thay vì chỉ tập trung vào một chi tiết.
+                Một sự việc, một hành động hay một con người thường
+                cần được đặt trong bối cảnh tổng thể.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}

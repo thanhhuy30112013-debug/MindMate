@@ -1,0 +1,492 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Não trái, não phải | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 05</div>
+
+        <h1>Não trái, não phải:<br>Sự thật & hiểu lầm</h1>
+
+        <p>
+            Có thật là người giỏi logic thường sử dụng não trái,
+            còn người sáng tạo chủ yếu sử dụng não phải?
+            Khoa học thần kinh cho thấy câu chuyện phức tạp hơn nhiều.
+            Cùng tìm hiểu cách hai bán cầu não hoạt động và phối hợp
+            trong những nhiệm vụ khác nhau.
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Não bộ có cấu trúc như thế nào?</h2>
+
+            <p>
+                Đại não (Cerebrum) là phần lớn nhất của não bộ,
+                đảm nhiệm nhiều chức năng quan trọng như vận động,
+                cảm giác, ngôn ngữ, trí nhớ, tư duy và nhận thức.
+            </p>
+
+            <p>
+                Đại não được chia thành hai bán cầu:
+                bán cầu đại não trái (Left Cerebral Hemisphere)
+                và bán cầu đại não phải (Right Cerebral Hemisphere).
+            </p>
+
+            <p>
+                Hai bán cầu có nhiều vùng chức năng tương ứng,
+                đồng thời có những khác biệt nhất định trong cách
+                xử lý một số loại thông tin.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Điểm quan trọng: Hai bán cầu não không hoạt động
+                    như hai hệ thống hoàn toàn độc lập. Chúng liên tục
+                    trao đổi và phối hợp để thực hiện nhiều hoạt động
+                    trong cuộc sống.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>02. Sự chuyên biệt hóa chức năng</h2>
+
+            <p>
+                Trong khoa học thần kinh, sự chuyên biệt hóa bán cầu
+                (Hemispheric Lateralization) mô tả hiện tượng một số
+                chức năng có xu hướng được xử lý nổi bật hơn ở
+                một bán cầu nhất định.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Bán cầu não trái (Left Hemisphere)</h3>
+
+                <p>
+                    Ở phần lớn người thuận tay phải và nhiều người
+                    thuận tay trái, các mạng lưới xử lý ngôn ngữ
+                    thường có ưu thế ở bán cầu trái.
+                </p>
+
+                <p>
+                    Một số chức năng thường liên quan đến bán cầu trái:
+                </p>
+
+                <p>
+                    • Xử lý một số thành phần của ngôn ngữ.<br>
+                    • Tham gia vào việc tạo lập và hiểu câu nói.<br>
+                    • Xử lý một số khía cạnh của đọc và viết.<br>
+                    • Tham gia vào việc điều khiển vận động
+                    và xử lý cảm giác ở phía đối diện cơ thể.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Bán cầu não phải (Right Hemisphere)</h3>
+
+                <p>
+                    Bán cầu phải có vai trò nổi bật trong một số
+                    nhiệm vụ liên quan đến xử lý không gian,
+                    chú ý và nhận diện các đặc điểm tổng thể.
+                </p>
+
+                <p>
+                    Một số chức năng thường liên quan đến bán cầu phải:
+                </p>
+
+                <p>
+                    • Tham gia xử lý thông tin không gian.<br>
+                    • Hỗ trợ định hướng và chú ý trong không gian.<br>
+                    • Xử lý một số khía cạnh của ngữ điệu và cảm xúc
+                    trong giao tiếp.<br>
+                    • Tham gia nhận diện cấu trúc và đặc điểm tổng thể
+                    của một số kích thích.
+                </p>
+            </div>
+
+            <p>
+                Đây là những xu hướng chuyên biệt hóa, không có nghĩa
+                mỗi bán cầu chỉ đảm nhiệm riêng một nhóm chức năng.
+                Phần lớn hoạt động nhận thức phức tạp cần sự phối hợp
+                của nhiều vùng não ở cả hai bên.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>03. Thể chai – Cầu nối giữa hai bán cầu</h2>
+
+            <p>
+                Thể chai (Corpus Callosum) là một bó sợi thần kinh
+                lớn kết nối bán cầu đại não trái và phải.
+            </p>
+
+            <p>
+                Cấu trúc này giúp truyền tải thông tin giữa hai bán cầu,
+                hỗ trợ chúng phối hợp trong các hoạt động nhận thức,
+                cảm giác và vận động.
+            </p>
+
+            <div class="guide-example">
+                <h3>Ví dụ trong đời sống</h3>
+
+                <p>
+                    Khi bạn vừa quan sát một vật thể, vừa gọi tên nó
+                    và đưa tay ra cầm, nhiều mạng lưới thần kinh
+                    ở cả hai bán cầu cùng tham gia vào quá trình đó.
+                    Việc phối hợp thông tin giúp hành động diễn ra
+                    thống nhất.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Những hiểu lầm phổ biến</h2>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 1: Người não trái luôn logic</h3>
+
+                <p>
+                    Không có cơ sở khoa học vững chắc để chia con người
+                    thành nhóm "thiên não trái" có tính cách logic
+                    và nhóm "thiên não phải" có tính cách sáng tạo.
+                </p>
+
+                <p>
+                    Khả năng suy luận phụ thuộc vào nhiều mạng lưới
+                    thần kinh, kinh nghiệm, kiến thức và quá trình học tập.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 2: Người sáng tạo chủ yếu dùng não phải</h3>
+
+                <p>
+                    Sáng tạo là hoạt động phức tạp, cần sự phối hợp
+                    của nhiều vùng não và mạng lưới thần kinh.
+                    Không thể quy toàn bộ khả năng sáng tạo
+                    cho một bán cầu duy nhất.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 3: Mỗi người chỉ sử dụng một bán cầu</h3>
+
+                <p>
+                    Trên thực tế, cả hai bán cầu đều hoạt động
+                    trong đời sống bình thường. Không có chuyện
+                    một người chỉ sử dụng não trái hoặc não phải.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 4: Có thể rèn luyện riêng một bán cầu
+                    để tăng trí thông minh toàn diện</h3>
+
+                <p>
+                    Học tập và rèn luyện có thể cải thiện nhiều
+                    kỹ năng nhận thức, nhưng không nên hiểu rằng
+                    một bài tập đơn lẻ có thể kích hoạt riêng
+                    một bán cầu để làm tăng trí thông minh.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>05. Những nghiên cứu đáng chú ý</h2>
+
+            <div class="guide-person">
+                <strong>Roger Sperry (1913–1994)</strong>
+
+                <p>
+                    Nhà sinh học thần kinh người Mỹ, nổi tiếng với
+                    các nghiên cứu về chức năng của hai bán cầu não,
+                    đặc biệt là nghiên cứu trên những bệnh nhân
+                    có sự gián đoạn kết nối giữa hai bán cầu.
+                    Ông nhận giải Nobel Sinh lý học hoặc Y học năm 1981.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Michael Gazzaniga (1939–)</strong>
+
+                <p>
+                    Nhà khoa học thần kinh nhận thức người Mỹ,
+                    có nhiều đóng góp trong nghiên cứu về hai bán cầu,
+                    nhận thức và cách não bộ xử lý thông tin.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>John Hughlings Jackson (1835–1911)</strong>
+
+                <p>
+                    Nhà thần kinh học người Anh, có những đóng góp
+                    quan trọng trong nghiên cứu về chức năng não bộ
+                    và hiện tượng chuyên biệt hóa chức năng thần kinh.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>06. Não bộ và khả năng học tập</h2>
+
+            <div class="guide-example">
+                <h3>Khi học Toán</h3>
+
+                <p>
+                    Việc giải toán có thể huy động các quá trình
+                    xử lý số lượng, ngôn ngữ, trí nhớ làm việc,
+                    suy luận và nhận thức không gian.
+                    Không thể xem đây là hoạt động riêng của một bán cầu.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Khi học âm nhạc</h3>
+
+                <p>
+                    Chơi nhạc cụ đòi hỏi sự phối hợp giữa thính giác,
+                    vận động, trí nhớ, sự chú ý và khả năng dự đoán.
+                    Nhiều vùng não cùng tham gia vào hoạt động này.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Khi vẽ tranh</h3>
+
+                <p>
+                    Vẽ tranh cần khả năng quan sát, nhận diện hình dạng,
+                    phối hợp tay – mắt, lựa chọn màu sắc và lên ý tưởng.
+                    Đây là hoạt động phức tạp, không chỉ phụ thuộc
+                    vào một vùng hoặc một bán cầu não.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>07. Điều chúng ta thực sự cần ghi nhớ</h2>
+
+            <p>
+                Não bộ là một hệ thống phức tạp gồm nhiều vùng
+                và mạng lưới thần kinh có sự liên kết chặt chẽ.
+                Mỗi vùng có thể đảm nhiệm những vai trò nổi bật,
+                nhưng hiếm khi hoạt động hoàn toàn độc lập.
+            </p>
+
+            <p>
+                Sự chuyên biệt hóa chức năng giữa hai bán cầu
+                là một hiện tượng khoa học có thật. Tuy nhiên,
+                việc dùng nó để phân loại tính cách hoặc năng lực
+                của con người thành "não trái" và "não phải"
+                là cách diễn giải thiếu chính xác.
+            </p>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Có thể bạn từng nghe rằng mình không giỏi một môn học
+                vì bản thân không thuộc kiểu người có tư duy phù hợp.
+                Nhưng khả năng học tập và phát triển của con người
+                không bị giới hạn bởi cách phân loại đơn giản như vậy.
+            </p>
+
+            <p>
+                Não bộ có khả năng thích nghi và thay đổi thông qua
+                trải nghiệm, học tập và rèn luyện. Thay vì tự gắn nhãn
+                mình là người "thiên não trái" hay "thiên não phải",
+                hãy cho bản thân cơ hội khám phá nhiều lĩnh vực khác nhau.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}

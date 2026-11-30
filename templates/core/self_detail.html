@@ -1,0 +1,55 @@
+{% extends "core/base.html" %}
+
+{% block title %}Self Understanding | MINDMATE{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <span class="section-tag">MINDGUIDE / SELF</span>
+    <h1>Self <span>Understanding</span></h1>
+    <p>Discover who you are and what makes you unique.</p>
+</section>
+
+<section class="guide-section">
+
+    <div class="guide-reminder">
+        <h2>1. Hiểu bản thân là gì?</h2>
+        <p>
+            Hiểu bản thân là quá trình nhận thức về suy nghĩ,
+            cảm xúc, tính cách, sở thích, điểm mạnh và những
+            điều bản thân muốn cải thiện.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>2. Nhận diện điểm mạnh</h2>
+        <p>
+            Điểm mạnh có thể thể hiện qua khả năng học tập,
+            sáng tạo, giao tiếp, giải quyết vấn đề hoặc
+            sự kiên trì trong công việc.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>3. Giá trị cá nhân</h2>
+        <p>
+            Giá trị cá nhân là những nguyên tắc và điều
+            quan trọng mà mỗi người muốn duy trì trong cuộc sống,
+            chẳng hạn như sự trung thực, trách nhiệm và lòng nhân ái.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>4. Phát triển bản thân</h2>
+        <p>
+            Đặt mục tiêu phù hợp, học hỏi từ trải nghiệm,
+            tiếp nhận góp ý và cho phép bản thân thay đổi
+            là những cách giúp mỗi người trưởng thành.
+        </p>
+    </div>
+
+    <a href="{% url 'guide' %}" class="btn btn-primary">← Back to MindGuide</a>
+
+</section>
+
+{% endblock %}

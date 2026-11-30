@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+
+{% block title %}Stress & Pressure | MINDMATE{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <span class="section-tag">MINDGUIDE / STRESS</span>
+    <h1>Stress & <span>Pressure</span></h1>
+    <p>Understanding stress in study and everyday life.</p>
+</section>
+
+<section class="guide-section">
+
+    <div class="guide-reminder">
+        <h2>1. Stress là gì?</h2>
+        <p>
+            Stress là phản ứng của cơ thể và tâm trí trước những
+            áp lực hoặc tình huống đòi hỏi sự thích nghi.
+            Đây là phản ứng tự nhiên mà ai cũng có thể trải qua.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>2. Nguyên nhân gây stress học đường</h2>
+        <p>
+            Một số nguyên nhân phổ biến gồm áp lực điểm số,
+            khối lượng bài tập, kỳ vọng từ gia đình,
+            mâu thuẫn với bạn bè và khó khăn trong quản lý thời gian.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>3. Stress ảnh hưởng như thế nào?</h2>
+        <p>
+            Căng thẳng kéo dài có thể ảnh hưởng đến khả năng tập trung,
+            giấc ngủ, tâm trạng và hiệu quả học tập.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>4. Cách ứng phó lành mạnh</h2>
+        <p>
+            Chia nhỏ công việc, nghỉ ngơi hợp lý, duy trì vận động,
+            chia sẻ với người đáng tin cậy và tìm kiếm sự hỗ trợ
+            khi cảm thấy quá tải.
+        </p>
+    </div>
+
+    <a href="{% url 'guide' %}" class="btn btn-primary">← Back to MindGuide</a>
+
+</section>
+
+{% endblock %}

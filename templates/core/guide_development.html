@@ -1,0 +1,762 @@
+{% extends "core/base.html" %}
+
+{% block title %}Tâm lý học phát triển | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f8f6f1;
+    min-height: 100vh;
+    padding: 45px 20px 80px;
+    color: #51483f;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-back {
+    display: inline-block;
+    color: #8b7967;
+    text-decoration: none;
+    margin-bottom: 25px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.guide-back:hover {
+    color: #a77c55;
+    transform: translateX(-4px);
+}
+
+.guide-detail-hero {
+    background: linear-gradient(135deg, #e9e1d5, #f2ede5);
+    border-radius: 25px;
+    padding: 55px 45px;
+    margin-bottom: 30px;
+}
+
+.guide-detail-hero .tag {
+    display: inline-block;
+    background: #d8c8b5;
+    color: #705b48;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: 1.3;
+    color: #514438;
+    margin-bottom: 18px;
+}
+
+.guide-detail-hero p {
+    max-width: 720px;
+    line-height: 1.9;
+    font-size: 16px;
+    color: #716457;
+}
+
+.guide-article {
+    background: #fffefa;
+    border: 1px solid #eee8df;
+    border-radius: 22px;
+    padding: 38px 42px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(75, 60, 42, 0.035);
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #655343;
+    margin-bottom: 20px;
+}
+
+.guide-article h3 {
+    font-size: 18px;
+    color: #80694f;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 14px;
+    color: #655d54;
+}
+
+.guide-article ul {
+    padding-left: 22px;
+    margin: 12px 0 20px;
+}
+
+.guide-article li {
+    line-height: 1.9;
+    margin-bottom: 9px;
+    color: #655d54;
+}
+
+.guide-concept {
+    background: #f6f1e9;
+    border-left: 4px solid #b79b7c;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 18px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #edf1e9;
+    border-radius: 15px;
+    padding: 22px 25px;
+    margin: 20px 0;
+}
+
+.guide-highlight p {
+    margin-bottom: 0;
+}
+
+.guide-person {
+    background: #faf7f1;
+    border: 1px solid #eee7dc;
+    padding: 18px 20px;
+    border-radius: 13px;
+    margin-bottom: 13px;
+}
+
+.guide-person strong {
+    display: block;
+    color: #80694f;
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+.guide-example {
+    border-bottom: 1px solid #eee8df;
+    padding: 16px 0;
+}
+
+.guide-example:last-child {
+    border-bottom: none;
+}
+
+.guide-example strong {
+    color: #8a7055;
+}
+
+.guide-closing {
+    background: linear-gradient(135deg, #e9e3d8, #f3eee6);
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    color: #665343;
+    margin-bottom: 15px;
+}
+
+.guide-closing p {
+    line-height: 1.9;
+    color: #716457;
+    max-width: 700px;
+    margin: auto;
+}
+
+@media (max-width: 650px) {
+    .guide-detail-page {
+        padding: 25px 14px 55px;
+    }
+
+    .guide-detail-hero {
+        padding: 35px 25px;
+    }
+
+    .guide-detail-hero h1 {
+        font-size: 29px;
+    }
+
+    .guide-article {
+        padding: 27px 23px;
+    }
+
+    .guide-article h2 {
+        font-size: 22px;
+    }
+
+    .guide-closing {
+        padding: 28px 22px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+    <div class="guide-detail-container">
+
+        <a href="{% url 'guide' %}" class="guide-back">
+            ← Quay lại MindGuide
+        </a>
+
+
+        <!-- HERO -->
+        <section class="guide-detail-hero">
+            <span class="tag">MINDGUIDE · CHỦ ĐỀ 10</span>
+
+            <h1>Tâm lý học phát triển</h1>
+
+            <p>
+                Con người không ngừng thay đổi trong suốt cuộc đời.
+                Từ những năm tháng đầu đời đến tuổi trưởng thành,
+                cách chúng ta suy nghĩ, cảm nhận, hành động và xây dựng
+                các mối quan hệ đều có sự phát triển.
+                Tâm lý học phát triển giúp chúng ta hiểu rõ hơn về
+                hành trình ấy.
+            </p>
+        </section>
+
+
+        <!-- 1. OVERVIEW -->
+        <section class="guide-article">
+            <h2>01. Tâm lý học phát triển là gì?</h2>
+
+            <p>
+                Tâm lý học phát triển (Developmental Psychology) là
+                ngành nghiên cứu những thay đổi và sự ổn định trong
+                suy nghĩ, cảm xúc, hành vi và các mối quan hệ của con
+                người qua những giai đoạn khác nhau của cuộc đời.
+            </p>
+
+            <p>
+                Ngành học này không chỉ tập trung vào trẻ em mà còn
+                nghiên cứu cả tuổi vị thành niên, tuổi trưởng thành
+                và quá trình lão hóa.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    <strong>Điểm cốt lõi:</strong> Sự phát triển của con
+                    người là một quá trình liên tục, chịu ảnh hưởng
+                    đồng thời từ yếu tố sinh học, môi trường sống,
+                    giáo dục và những trải nghiệm cá nhân.
+                </p>
+            </div>
+
+            <h3>Ba lĩnh vực phát triển chính</h3>
+
+            <div class="guide-concept">
+                <h3>1. Phát triển thể chất (Physical Development)</h3>
+                <p>
+                    Bao gồm sự thay đổi về cơ thể, chiều cao, cân nặng,
+                    hệ thần kinh, não bộ, vận động và các đặc điểm sinh học.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>2. Phát triển nhận thức (Cognitive Development)</h3>
+                <p>
+                    Liên quan đến sự thay đổi trong khả năng tư duy,
+                    ghi nhớ, chú ý, ngôn ngữ, giải quyết vấn đề và
+                    tiếp nhận thông tin.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>3. Phát triển xã hội – cảm xúc (Social-Emotional Development)</h3>
+                <p>
+                    Bao gồm khả năng nhận biết cảm xúc, điều chỉnh
+                    hành vi, hình thành bản sắc cá nhân và xây dựng
+                    các mối quan hệ với gia đình, bạn bè và cộng đồng.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 2. NATURE AND NURTURE -->
+        <section class="guide-article">
+            <h2>02. Điều gì ảnh hưởng đến sự phát triển?</h2>
+
+            <p>
+                Một trong những câu hỏi quan trọng của tâm lý học phát
+                triển là: Con người được hình thành chủ yếu bởi di truyền
+                hay môi trường?
+            </p>
+
+            <p>
+                Trên thực tế, hai yếu tố này không hoạt động hoàn toàn
+                độc lập mà thường xuyên tương tác với nhau.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Yếu tố di truyền và sinh học (Nature)</h3>
+                <p>
+                    Bao gồm gen di truyền, đặc điểm thần kinh, hormone,
+                    sức khỏe thể chất và những yếu tố sinh học khác.
+                    Chúng góp phần tạo nên những khác biệt ban đầu
+                    giữa mỗi người.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Yếu tố môi trường và trải nghiệm (Nurture)</h3>
+                <p>
+                    Bao gồm gia đình, nhà trường, bạn bè, văn hóa,
+                    điều kiện sống, giáo dục và những sự kiện mà
+                    một người trải qua.
+                </p>
+            </div>
+
+            <div class="guide-highlight">
+                <p>
+                    <strong>Ví dụ:</strong> Một học sinh có thể có
+                    khả năng tiếp thu ngôn ngữ tốt, nhưng việc phát
+                    triển khả năng ấy còn phụ thuộc vào cơ hội giao tiếp,
+                    môi trường học tập và quá trình luyện tập.
+                </p>
+            </div>
+
+            <p>
+                Ngoài ra, não bộ có khả năng thay đổi và thích nghi
+                thông qua trải nghiệm. Hiện tượng này được gọi là
+                tính mềm dẻo thần kinh (Neuroplasticity).
+            </p>
+
+            <p>
+                Điều đó cho thấy khả năng học hỏi và phát triển không
+                nhất thiết cố định ngay từ khi sinh ra.
+            </p>
+        </section>
+
+
+        <!-- 3. THEORIES -->
+        <section class="guide-article">
+            <h2>03. Những học thuyết quan trọng</h2>
+
+            <h3>1. Thuyết phát triển nhận thức – Jean Piaget</h3>
+
+            <p>
+                Nhà tâm lý học người Thụy Sĩ Jean Piaget cho rằng
+                trẻ em không chỉ tiếp nhận kiến thức một cách thụ động.
+                Các em chủ động khám phá và xây dựng hiểu biết về
+                thế giới thông qua tương tác với môi trường.
+            </p>
+
+            <p>
+                Ông đề xuất bốn giai đoạn phát triển nhận thức:
+            </p>
+
+            <div class="guide-concept">
+                <h3>Giai đoạn cảm giác – vận động (Sensorimotor Stage)</h3>
+                <p>
+                    Khoảng từ khi sinh ra đến 2 tuổi. Trẻ khám phá
+                    thế giới chủ yếu thông qua giác quan và vận động.
+                    Trẻ dần hình thành khả năng hiểu rằng đồ vật
+                    vẫn tồn tại ngay cả khi không nhìn thấy chúng.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Giai đoạn tiền thao tác (Preoperational Stage)</h3>
+                <p>
+                    Khoảng 2–7 tuổi. Trẻ phát triển mạnh về ngôn ngữ
+                    và khả năng sử dụng biểu tượng, nhưng tư duy
+                    logic còn hạn chế ở nhiều tình huống.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Giai đoạn thao tác cụ thể (Concrete Operational Stage)</h3>
+                <p>
+                    Khoảng 7–11 tuổi. Trẻ bắt đầu suy luận logic
+                    tốt hơn với những tình huống và sự vật cụ thể.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Giai đoạn thao tác hình thức (Formal Operational Stage)</h3>
+                <p>
+                    Thường bắt đầu từ khoảng 11 tuổi. Khả năng suy nghĩ
+                    trừu tượng, xây dựng giả thuyết và xem xét nhiều
+                    khả năng có thể phát triển rõ hơn.
+                </p>
+            </div>
+
+            <p>
+                <strong>Lưu ý:</strong> Các giai đoạn trên là mô hình
+                lý thuyết có giá trị trong nghiên cứu, không phải
+                những giới hạn tuổi tuyệt đối. Tốc độ và cách phát triển
+                nhận thức có thể khác nhau giữa các cá nhân.
+            </p>
+
+
+            <h3>2. Thuyết văn hóa – xã hội – Lev Vygotsky</h3>
+
+            <p>
+                Lev Vygotsky nhấn mạnh vai trò của ngôn ngữ,
+                văn hóa và sự tương tác xã hội trong quá trình
+                phát triển nhận thức.
+            </p>
+
+            <p>
+                Theo ông, trẻ có thể học được nhiều điều thông qua
+                sự hướng dẫn và hỗ trợ của người có kinh nghiệm hơn,
+                chẳng hạn như cha mẹ, giáo viên hoặc bạn bè.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Vùng phát triển gần (Zone of Proximal Development – ZPD)</h3>
+                <p>
+                    Là khoảng cách giữa những nhiệm vụ người học
+                    có thể tự thực hiện và những nhiệm vụ họ có thể
+                    hoàn thành khi nhận được sự hỗ trợ phù hợp.
+                </p>
+            </div>
+
+            <p>
+                Sự hỗ trợ tạm thời trong quá trình học tập thường
+                được gọi là giàn giáo (Scaffolding). Khi người học
+                tiến bộ, mức độ hỗ trợ có thể giảm dần để họ tự thực hiện.
+            </p>
+
+
+            <h3>3. Thuyết phát triển tâm lý – xã hội – Erik Erikson</h3>
+
+            <p>
+                Erik Erikson cho rằng con người trải qua nhiều
+                giai đoạn phát triển tâm lý – xã hội trong suốt
+                cuộc đời. Mỗi giai đoạn gắn với một mâu thuẫn
+                hoặc nhiệm vụ phát triển cần được giải quyết.
+            </p>
+
+            <p>
+                Một số giai đoạn tiêu biểu:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Tin tưởng và nghi ngờ:</strong>
+                    Trẻ nhỏ dần hình thành cảm giác an toàn thông qua
+                    sự chăm sóc ổn định.
+                </li>
+
+                <li>
+                    <strong>Tự chủ và xấu hổ:</strong>
+                    Trẻ bắt đầu muốn tự làm những việc phù hợp
+                    với khả năng của mình.
+                </li>
+
+                <li>
+                    <strong>Chủ động và mặc cảm:</strong>
+                    Trẻ phát triển khả năng đề xuất ý tưởng,
+                    khám phá và thực hiện hoạt động.
+                </li>
+
+                <li>
+                    <strong>Siêng năng và tự ti:</strong>
+                    Trẻ học cách phát triển kỹ năng, hoàn thành
+                    nhiệm vụ và nhìn nhận năng lực của bản thân.
+                </li>
+
+                <li>
+                    <strong>Bản sắc cá nhân và mơ hồ về vai trò:</strong>
+                    Tuổi vị thành niên thường là thời kỳ khám phá
+                    bản thân, giá trị sống và định hướng tương lai.
+                </li>
+            </ul>
+
+            <p>
+                Mô hình của Erikson còn có các giai đoạn ở tuổi trưởng
+                thành và tuổi già. Tuy nhiên, những mâu thuẫn này
+                không nhất thiết xuất hiện giống hệt nhau ở tất cả mọi người.
+            </p>
+
+
+            <h3>4. Thuyết gắn bó – John Bowlby và Mary Ainsworth</h3>
+
+            <p>
+                Thuyết gắn bó (Attachment Theory) nghiên cứu cách
+                trẻ hình thành mối liên kết tình cảm với những người
+                chăm sóc quan trọng.
+            </p>
+
+            <p>
+                Một môi trường chăm sóc an toàn, ổn định và đáp ứng
+                nhu cầu của trẻ có thể góp phần hỗ trợ sự phát triển
+                cảm xúc và khả năng xây dựng quan hệ.
+            </p>
+
+            <p>
+                Tuy nhiên, trải nghiệm gắn bó ban đầu không quyết định
+                hoàn toàn tính cách hay các mối quan hệ của một người
+                trong tương lai. Con người vẫn có khả năng học hỏi
+                và thay đổi thông qua những trải nghiệm mới.
+            </p>
+
+
+            <h3>5. Mô hình hệ sinh thái – Urie Bronfenbrenner</h3>
+
+            <p>
+                Bronfenbrenner cho rằng sự phát triển của một người
+                chịu ảnh hưởng từ nhiều hệ thống môi trường có liên hệ
+                với nhau.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Hệ vi mô (Microsystem):</strong>
+                    Gia đình, trường học, bạn bè và những môi trường
+                    tiếp xúc trực tiếp.
+                </li>
+
+                <li>
+                    <strong>Hệ trung mô (Mesosystem):</strong>
+                    Mối liên hệ giữa các môi trường vi mô, chẳng hạn
+                    sự phối hợp giữa gia đình và nhà trường.
+                </li>
+
+                <li>
+                    <strong>Hệ ngoại vi (Exosystem):</strong>
+                    Những môi trường không có sự tham gia trực tiếp
+                    của cá nhân nhưng vẫn ảnh hưởng đến họ.
+                </li>
+
+                <li>
+                    <strong>Hệ vĩ mô (Macrosystem):</strong>
+                    Văn hóa, giá trị xã hội, chính sách và điều kiện
+                    kinh tế rộng lớn.
+                </li>
+
+                <li>
+                    <strong>Hệ thời gian (Chronosystem):</strong>
+                    Những thay đổi theo thời gian, bao gồm sự kiện
+                    trong cuộc đời và biến động của xã hội.
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- 4. ADOLESCENCE -->
+        <section class="guide-article">
+            <h2>04. Tuổi vị thành niên – Giai đoạn khám phá bản thân</h2>
+
+            <p>
+                Tuổi vị thành niên là giai đoạn chuyển tiếp giữa
+                thời thơ ấu và tuổi trưởng thành. Đây là thời kỳ
+                có nhiều thay đổi về sinh học, nhận thức,
+                cảm xúc và các mối quan hệ xã hội.
+            </p>
+
+            <h3>Những thay đổi thường gặp</h3>
+
+            <div class="guide-concept">
+                <h3>1. Thay đổi về thể chất</h3>
+                <p>
+                    Quá trình dậy thì dẫn đến những thay đổi về
+                    hormone, cơ thể, giấc ngủ và sự phát triển
+                    của não bộ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>2. Phát triển bản sắc cá nhân</h3>
+                <p>
+                    Nhiều bạn bắt đầu đặt câu hỏi về tính cách,
+                    sở thích, giá trị sống, khả năng và điều mình
+                    thực sự muốn theo đuổi.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>3. Thay đổi trong các mối quan hệ</h3>
+                <p>
+                    Tình bạn, sự công nhận từ bạn bè và mong muốn
+                    tự chủ có thể trở nên quan trọng hơn.
+                    Đồng thời, mối quan hệ với gia đình cũng có thể
+                    thay đổi khi cá nhân trưởng thành.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>4. Phát triển tư duy</h3>
+                <p>
+                    Khả năng suy nghĩ trừu tượng, lập luận,
+                    cân nhắc hậu quả và nhìn nhận vấn đề từ nhiều
+                    góc độ có thể tiếp tục phát triển.
+                </p>
+            </div>
+
+            <div class="guide-highlight">
+                <p>
+                    Tuổi vị thành niên không đơn giản là giai đoạn
+                    nổi loạn hay thiếu suy nghĩ. Đây là thời kỳ
+                    phát triển quan trọng, khi mỗi người dần xây dựng
+                    bản sắc, khả năng tự chủ và cách nhìn nhận thế giới.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 5. REAL LIFE -->
+        <section class="guide-article">
+            <h2>05. Tâm lý học phát triển trong đời sống</h2>
+
+            <div class="guide-example">
+                <strong>Trong học tập:</strong>
+                <p>
+                    Một học sinh chưa hiểu bài ngay không có nghĩa
+                    là em ấy không có năng lực. Cách giải thích,
+                    phương pháp học và mức độ hỗ trợ phù hợp có thể
+                    tạo ra sự khác biệt.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <strong>Trong gia đình:</strong>
+                <p>
+                    Khi trẻ lớn lên, cha mẹ cần điều chỉnh cách
+                    giao tiếp và chăm sóc. Việc trao cho con cơ hội
+                    tự đưa ra quyết định phù hợp với độ tuổi có thể
+                    giúp phát triển tính tự chủ.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <strong>Trong tình bạn:</strong>
+                <p>
+                    Qua những trải nghiệm hợp tác, bất đồng và
+                    hòa giải, mỗi người có thể học cách thấu hiểu,
+                    giao tiếp và tôn trọng quan điểm khác biệt.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <strong>Trong quá trình trưởng thành:</strong>
+                <p>
+                    Sở thích, mục tiêu và cách nhìn nhận bản thân
+                    có thể thay đổi theo thời gian. Điều đó không
+                    nhất thiết có nghĩa là một người thiếu kiên định;
+                    đôi khi đó là kết quả của việc học hỏi và trải nghiệm.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 6. RESEARCHERS -->
+        <section class="guide-article">
+            <h2>06. Những nhà nghiên cứu tiêu biểu</h2>
+
+            <div class="guide-person">
+                <strong>Jean Piaget (1896–1980)</strong>
+                <p>
+                    Nhà tâm lý học nổi tiếng với học thuyết về
+                    các giai đoạn phát triển nhận thức ở trẻ em.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Lev Vygotsky (1896–1934)</strong>
+                <p>
+                    Nhấn mạnh vai trò của văn hóa, ngôn ngữ
+                    và tương tác xã hội trong học tập và phát triển.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Erik Erikson (1902–1994)</strong>
+                <p>
+                    Đề xuất học thuyết phát triển tâm lý – xã hội
+                    xuyên suốt vòng đời con người.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>John Bowlby (1907–1990)</strong>
+                <p>
+                    Người đặt nền tảng quan trọng cho thuyết gắn bó,
+                    nghiên cứu mối liên hệ tình cảm giữa trẻ em
+                    và người chăm sóc.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Urie Bronfenbrenner (1917–2005)</strong>
+                <p>
+                    Phát triển mô hình hệ sinh thái, giúp giải thích
+                    ảnh hưởng của nhiều tầng môi trường đối với
+                    sự phát triển của con người.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 7. LIMITATIONS -->
+        <section class="guide-article">
+            <h2>07. Những điều cần hiểu đúng</h2>
+
+            <ul>
+                <li>
+                    Không phải ai cũng phát triển theo cùng một tốc độ
+                    hoặc đạt các mốc phát triển vào cùng một thời điểm.
+                </li>
+
+                <li>
+                    Các học thuyết phát triển là những mô hình giúp
+                    giải thích con người, không phải khuôn mẫu tuyệt đối
+                    để đánh giá từng cá nhân.
+                </li>
+
+                <li>
+                    Một trải nghiệm trong quá khứ không quyết định
+                    hoàn toàn con người bạn trong tương lai.
+                </li>
+
+                <li>
+                    Sự phát triển chịu ảnh hưởng từ nhiều yếu tố
+                    và có thể tiếp tục diễn ra trong suốt cuộc đời.
+                </li>
+
+                <li>
+                    Nếu có lo ngại về sự phát triển, học tập hoặc
+                    cảm xúc của bản thân, việc trao đổi với người lớn
+                    đáng tin cậy và chuyên gia phù hợp sẽ hữu ích hơn
+                    việc tự kết luận dựa trên một vài dấu hiệu.
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- CLOSING -->
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Mỗi người đều có một hành trình phát triển riêng.
+                Có người tìm thấy đam mê từ rất sớm, có người cần
+                nhiều thời gian hơn để hiểu bản thân. Có người trưởng
+                thành qua thành công, cũng có người học được nhiều
+                điều từ những lần mắc sai lầm.
+                <br><br>
+                Đừng vội dùng tốc độ của người khác để đánh giá
+                hành trình của chính mình. Điều quan trọng không phải
+                là bạn phải trở thành ai đó thật nhanh, mà là bạn
+                đang hiểu mình hơn và từng bước trưởng thành.
+            </p>
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

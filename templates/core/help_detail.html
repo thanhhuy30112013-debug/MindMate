@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+
+{% block title %}When You Need Help | MINDMATE{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <span class="section-tag">MINDGUIDE / SUPPORT</span>
+    <h1>When You Need <span>Help</span></h1>
+    <p>Knowing when and how to seek support.</p>
+</section>
+
+<section class="guide-section">
+
+    <div class="guide-reminder">
+        <h2>1. Khi nào nên tìm kiếm sự hỗ trợ?</h2>
+        <p>
+            Khi những khó khăn về cảm xúc hoặc tinh thần kéo dài,
+            ảnh hưởng đến học tập, giấc ngủ, sinh hoạt
+            hoặc các mối quan hệ, bạn nên cân nhắc chia sẻ
+            với người có thể hỗ trợ.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>2. Có thể tìm đến ai?</h2>
+        <p>
+            Bạn có thể bắt đầu bằng cách trò chuyện với cha mẹ,
+            người thân đáng tin cậy, giáo viên chủ nhiệm,
+            nhân viên tư vấn học đường hoặc chuyên gia tâm lý.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>3. Làm thế nào để bắt đầu chia sẻ?</h2>
+        <p>
+            Bạn không cần phải diễn đạt mọi thứ thật hoàn hảo.
+            Có thể bắt đầu bằng những câu đơn giản như:
+            "Dạo gần đây em cảm thấy không ổn và muốn có người
+            lắng nghe."
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>4. Tìm kiếm sự giúp đỡ không phải là yếu đuối</h2>
+        <p>
+            Nhờ người khác hỗ trợ là một cách chủ động chăm sóc
+            bản thân. Bạn không cần phải tự giải quyết mọi khó khăn
+            một mình.
+        </p>
+    </div>
+
+    <a href="{% url 'guide' %}" class="btn btn-primary">← Back to MindGuide</a>
+
+</section>
+
+{% endblock %}

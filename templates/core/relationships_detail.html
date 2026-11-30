@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+
+{% block title %}Relationships | MINDMATE{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <span class="section-tag">MINDGUIDE / RELATIONSHIPS</span>
+    <h1>Healthy <span>Relationships</span></h1>
+    <p>Building positive connections with people around us.</p>
+</section>
+
+<section class="guide-section">
+
+    <div class="guide-reminder">
+        <h2>1. Mối quan hệ lành mạnh</h2>
+        <p>
+            Một mối quan hệ tích cực được xây dựng trên sự tôn trọng,
+            tin tưởng, giao tiếp và quan tâm lẫn nhau.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>2. Giao tiếp hiệu quả</h2>
+        <p>
+            Giao tiếp hiệu quả không chỉ là nói rõ suy nghĩ
+            mà còn bao gồm khả năng lắng nghe và chú ý
+            đến cảm xúc của người khác.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>3. Sự đồng cảm</h2>
+        <p>
+            Đồng cảm là khả năng cố gắng hiểu cảm xúc
+            và góc nhìn của người khác mà không vội phán xét.
+        </p>
+    </div>
+
+    <div class="guide-reminder">
+        <h2>4. Giải quyết bất đồng</h2>
+        <p>
+            Khi xảy ra mâu thuẫn, hãy bình tĩnh trao đổi,
+            tập trung vào vấn đề, tôn trọng sự khác biệt
+            và tìm kiếm giải pháp phù hợp.
+        </p>
+    </div>
+
+    <a href="{% url 'guide' %}" class="btn btn-primary">← Back to MindGuide</a>
+
+</section>
+
+{% endblock %}

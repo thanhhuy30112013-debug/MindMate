@@ -1,0 +1,438 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Phân tâm học & thế giới vô thức | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 02</div>
+
+        <h1>Phân tâm học & thế giới vô thức</h1>
+
+        <p>
+            Không phải mọi suy nghĩ và hành động của con người đều xuất phát
+            từ những điều họ ý thức được. Phân tâm học đặt ra câu hỏi:
+            liệu có những quá trình tâm lý nằm ngoài nhận thức thông thường
+            nhưng vẫn ảnh hưởng đến cách chúng ta cảm nhận và hành động?
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Phân tâm học là gì?</h2>
+
+            <p>
+                Phân tâm học (Psychoanalysis) là một trường phái lý thuyết
+                và phương pháp nghiên cứu tâm lý được hình thành vào cuối
+                thế kỷ XIX, gắn liền với nhà thần kinh học người Áo
+                Sigmund Freud.
+            </p>
+
+            <p>
+                Trường phái này tập trung nghiên cứu những quá trình tâm lý
+                không hoàn toàn nằm trong nhận thức có ý thức, những xung đột
+                nội tâm, trải nghiệm thời thơ ấu và cơ chế phòng vệ tâm lý.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Một ý tưởng quan trọng của phân tâm học là:
+                    những điều con người không nhận thức rõ ràng vẫn có thể
+                    góp phần định hình cảm xúc, suy nghĩ và hành vi.
+                </p>
+            </div>
+
+            <p>
+                Tuy nhiên, cần phân biệt phân tâm học cổ điển với tâm lý học
+                và khoa học thần kinh hiện đại. Một số ý tưởng của Freud có
+                ảnh hưởng lịch sử lớn, nhưng không phải tất cả đều được
+                nghiên cứu hiện đại xác nhận.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>02. Những khái niệm cốt lõi</h2>
+
+            <div class="guide-concept">
+                <h3>Vô thức (Unconscious)</h3>
+                <p>
+                    Trong lý thuyết Freud, vô thức là phần đời sống tâm lý
+                    chứa đựng những suy nghĩ, ký ức, mong muốn hoặc xung đột
+                    không hiện diện trực tiếp trong nhận thức của chúng ta.
+                </p>
+                <p>
+                    Khái niệm vô thức trong phân tâm học có cách diễn giải
+                    riêng và không hoàn toàn giống với những quá trình xử lý
+                    thông tin ngoài ý thức được nghiên cứu trong tâm lý học
+                    nhận thức ngày nay.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Id – Ego – Superego</h3>
+                <p>
+                    Freud đề xuất mô hình ba thành phần nhằm mô tả những
+                    lực lượng tâm lý khác nhau trong nhân cách.
+                </p>
+
+                <p>
+                    <strong>Id (Cái Nó):</strong> Đại diện cho những thôi thúc
+                    và mong muốn cơ bản, hướng đến sự thỏa mãn.
+                </p>
+
+                <p>
+                    <strong>Ego (Cái Tôi):</strong> Có nhiệm vụ điều hòa
+                    mong muốn, hoàn cảnh thực tế và những yêu cầu khác nhau.
+                </p>
+
+                <p>
+                    <strong>Superego (Siêu Tôi):</strong> Đại diện cho những
+                    chuẩn mực, quy tắc và giá trị đạo đức mà một người
+                    tiếp nhận trong quá trình trưởng thành.
+                </p>
+
+                <p>
+                    Đây là mô hình lý thuyết của Freud, không phải ba bộ phận
+                    giải phẫu riêng biệt trong não bộ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Cơ chế phòng vệ (Defense Mechanisms)</h3>
+                <p>
+                    Cơ chế phòng vệ là những quá trình tâm lý giúp con người
+                    ứng phó với cảm xúc khó chịu hoặc xung đột nội tâm.
+                </p>
+
+                <p>
+                    Một số khái niệm thường được nhắc đến:
+                </p>
+
+                <p>
+                    <strong>Phủ nhận (Denial):</strong> Khó chấp nhận một
+                    sự thật gây căng thẳng.
+                </p>
+
+                <p>
+                    <strong>Phóng chiếu (Projection):</strong> Gán những
+                    cảm xúc hoặc suy nghĩ của bản thân cho người khác.
+                </p>
+
+                <p>
+                    <strong>Hợp lý hóa (Rationalization):</strong> Đưa ra
+                    lời giải thích có vẻ hợp lý để làm dịu sự khó chịu
+                    trước một hành động hoặc kết quả.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Trải nghiệm thời thơ ấu</h3>
+                <p>
+                    Freud cho rằng những trải nghiệm trong giai đoạn đầu
+                    đời có ảnh hưởng đáng kể đến sự phát triển nhân cách.
+                    Đây là một trong những chủ đề có ảnh hưởng lâu dài
+                    trong lịch sử nghiên cứu tâm lý.
+                </p>
+
+                <p>
+                    Các nghiên cứu hiện đại cũng quan tâm đến vai trò
+                    của môi trường gia đình, sự chăm sóc và trải nghiệm
+                    thời thơ ấu, nhưng cách giải thích ngày nay dựa trên
+                    nhiều bằng chứng và mô hình khác nhau.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>03. Những nhà tư tưởng tiêu biểu</h2>
+
+            <div class="guide-person">
+                <strong>Sigmund Freud (1856–1939)</strong>
+                <p>
+                    Nhà thần kinh học người Áo, người đặt nền móng cho
+                    phân tâm học cổ điển. Ông nổi tiếng với các lý thuyết
+                    về vô thức, giấc mơ, cơ chế phòng vệ và cấu trúc nhân cách.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Carl Gustav Jung (1875–1961)</strong>
+                <p>
+                    Nhà tâm thần học người Thụy Sĩ, từng cộng tác với Freud
+                    trước khi phát triển trường phái tâm lý học phân tích.
+                    Jung đưa ra các khái niệm như vô thức tập thể và nguyên mẫu.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Anna Freud (1895–1982)</strong>
+                <p>
+                    Nhà phân tâm học có đóng góp quan trọng trong việc
+                    phát triển lý thuyết cơ chế phòng vệ và nghiên cứu
+                    tâm lý trẻ em.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Phân tâm học trong đời sống</h2>
+
+            <div class="guide-example">
+                <h3>Ví dụ 1: Phản ứng cảm xúc</h3>
+                <p>
+                    Một học sinh nhận được lời góp ý từ giáo viên và cảm thấy
+                    khó chịu hơn mức mình dự đoán. Thay vì chỉ kết luận rằng
+                    người đó đang quá nhạy cảm, ta có thể tìm hiểu thêm:
+                    liệu trải nghiệm trước đây có khiến lời góp ý này trở nên
+                    đặc biệt khó tiếp nhận hay không?
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Ví dụ 2: Cơ chế hợp lý hóa</h3>
+                <p>
+                    Một người không đạt kết quả như mong muốn và liên tục
+                    cho rằng bài kiểm tra quá dễ hoặc giáo viên chấm không
+                    công bằng. Đôi khi, cách giải thích ấy có thể giúp họ
+                    tránh phải đối diện với cảm giác thất vọng.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Ví dụ 3: Tìm hiểu bản thân</h3>
+                <p>
+                    Khi nhận thấy mình thường phản ứng mạnh trong một số
+                    tình huống, chúng ta có thể thử quan sát cảm xúc,
+                    hoàn cảnh và suy nghĩ đi kèm. Đây là cách tự tìm hiểu
+                    bản thân, không phải tự chẩn đoán một vấn đề tâm lý.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>05. Những giới hạn cần biết</h2>
+
+            <p>
+                Phân tâm học có vai trò quan trọng trong lịch sử tư tưởng
+                về con người, nhưng một số lý thuyết cổ điển khó kiểm chứng
+                bằng phương pháp khoa học thực nghiệm.
+            </p>
+
+            <p>
+                Vì vậy, khi tìm hiểu phân tâm học, chúng ta nên phân biệt
+                giữa giá trị lịch sử, ý tưởng lý thuyết và những kết luận
+                đã được nghiên cứu hiện đại hỗ trợ.
+            </p>
+
+            <p>
+                Không nên sử dụng một khái niệm phân tâm học đơn lẻ để
+                kết luận về tính cách, quá khứ hoặc tình trạng tâm lý
+                của bản thân hay người khác.
+            </p>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Có những lúc chúng ta không hiểu rõ vì sao mình lại buồn,
+                khó chịu hoặc phản ứng theo một cách nhất định. Thay vì
+                vội vàng phán xét bản thân, hãy thử quan sát cảm xúc và
+                hoàn cảnh đã dẫn đến phản ứng ấy.
+            </p>
+
+            <p>
+                Phân tâm học gợi mở một cách nhìn sâu hơn về đời sống nội tâm.
+                Nhưng hiểu bản thân không phải là tìm một nhãn dán cho mọi
+                hành vi, mà là học cách đặt câu hỏi và nhìn nhận mình
+                một cách cởi mở hơn.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}

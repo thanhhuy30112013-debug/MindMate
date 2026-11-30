@@ -1,0 +1,621 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Giấc mơ | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 07</div>
+
+        <h1>Giấc mơ:<br>Thế giới trong giấc ngủ</h1>
+
+        <p>
+            Vì sao chúng ta có thể nhìn thấy những câu chuyện kỳ lạ
+            khi đang ngủ? Giấc mơ có liên quan gì đến ký ức,
+            cảm xúc và hoạt động của não bộ?
+            Hãy khám phá một trong những hiện tượng thú vị nhất
+            của đời sống tinh thần con người.
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Giấc mơ là gì?</h2>
+
+            <p>
+                Giấc mơ (Dream) là những trải nghiệm chủ quan xuất hiện
+                trong khi ngủ. Chúng có thể bao gồm hình ảnh,
+                âm thanh, cảm xúc, suy nghĩ và những câu chuyện
+                mà người mơ cảm nhận như đang diễn ra.
+            </p>
+
+            <p>
+                Nội dung giấc mơ có thể rất quen thuộc, chẳng hạn
+                gặp lại một người bạn, hoặc hoàn toàn kỳ lạ,
+                với những sự kiện không tuân theo logic thông thường.
+            </p>
+
+            <p>
+                Không phải ai cũng nhớ được giấc mơ sau khi thức dậy.
+                Việc nhớ hay quên giấc mơ có thể liên quan đến
+                thời điểm thức giấc, chất lượng giấc ngủ
+                và nhiều yếu tố khác.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Giấc mơ là một trải nghiệm có thật đối với người mơ,
+                    nhưng nội dung của nó không nhất thiết phản ánh
+                    chính xác sự kiện ngoài đời hoặc một thông điệp
+                    ẩn giấu nào đó.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>02. Giấc mơ xuất hiện khi nào?</h2>
+
+            <p>
+                Giấc ngủ không phải một trạng thái đồng nhất.
+                Trong một đêm, não bộ trải qua nhiều giai đoạn
+                ngủ khác nhau, lặp lại theo chu kỳ.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Giấc ngủ REM (Rapid Eye Movement)</h3>
+
+                <p>
+                    Đây là giai đoạn ngủ có chuyển động mắt nhanh.
+                    Hoạt động não bộ trong giai đoạn này tương đối mạnh,
+                    và những giấc mơ sống động thường được ghi nhận
+                    trong giai đoạn REM.
+                </p>
+
+                <p>
+                    Trong giai đoạn này, phần lớn cơ xương tạm thời
+                    giảm hoạt động trương lực, giúp hạn chế việc
+                    cơ thể thực hiện những chuyển động lớn
+                    theo nội dung giấc mơ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Giấc ngủ NREM (Non-Rapid Eye Movement)</h3>
+
+                <p>
+                    Đây là nhóm các giai đoạn ngủ không có chuyển động
+                    mắt nhanh, bao gồm những giai đoạn từ ngủ nông
+                    đến ngủ sâu.
+                </p>
+
+                <p>
+                    Giấc mơ cũng có thể xuất hiện trong NREM,
+                    nhưng trải nghiệm thường có đặc điểm khác nhau
+                    giữa từng giai đoạn và từng người.
+                </p>
+            </div>
+
+            <p>
+                Như vậy, không chính xác nếu cho rằng con người
+                chỉ mơ trong giai đoạn REM.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>03. Não bộ hoạt động như thế nào khi mơ?</h2>
+
+            <p>
+                Trong lúc ngủ, não bộ vẫn tiếp tục hoạt động.
+                Một số vùng liên quan đến cảm xúc, trí nhớ,
+                hình ảnh và nhận thức có thể tham gia tạo nên
+                trải nghiệm trong giấc mơ.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Ký ức và giấc mơ</h3>
+
+                <p>
+                    Những trải nghiệm trong quá khứ có thể xuất hiện
+                    trong giấc mơ dưới dạng hình ảnh, con người
+                    hoặc tình huống được tái kết hợp theo cách mới.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Cảm xúc và giấc mơ</h3>
+
+                <p>
+                    Một số giấc mơ có thể mang lại cảm giác vui vẻ,
+                    sợ hãi, hồi hộp hoặc buồn bã.
+                    Các quá trình xử lý cảm xúc trong khi ngủ
+                    vẫn đang được nghiên cứu.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hoạt động của não bộ</h3>
+
+                <p>
+                    Các mạng lưới thần kinh liên quan đến hình ảnh,
+                    trí nhớ và cảm xúc có thể phối hợp theo những cách
+                    khác với khi chúng ta tỉnh táo.
+                    Điều này góp phần giải thích vì sao giấc mơ
+                    đôi khi có nội dung thiếu logic.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Các giả thuyết khoa học về giấc mơ</h2>
+
+            <p>
+                Cho đến nay, chưa có một lý thuyết duy nhất
+                giải thích hoàn toàn chức năng của giấc mơ.
+                Nhiều giả thuyết đang được nghiên cứu và thảo luận.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Giả thuyết xử lý ký ức (Memory Processing)</h3>
+
+                <p>
+                    Một số nhà nghiên cứu cho rằng hoạt động trong khi ngủ
+                    có liên quan đến việc củng cố, sắp xếp và kết nối
+                    những thông tin đã tiếp nhận trong ngày.
+                </p>
+
+                <p>
+                    Giấc mơ có thể phản ánh một phần những quá trình này,
+                    dù không phải mọi giấc mơ đều trực tiếp giúp
+                    lưu giữ một ký ức cụ thể.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Giả thuyết xử lý cảm xúc (Emotional Processing)</h3>
+
+                <p>
+                    Một hướng nghiên cứu xem xét vai trò của giấc ngủ
+                    trong việc điều chỉnh phản ứng cảm xúc
+                    và xử lý những trải nghiệm có ý nghĩa.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Giả thuyết kích hoạt – tổng hợp
+                    (Activation-Synthesis Hypothesis)</h3>
+
+                <p>
+                    Giả thuyết này cho rằng một phần nội dung giấc mơ
+                    hình thành khi não bộ diễn giải và kết nối
+                    những hoạt động thần kinh trong lúc ngủ.
+                </p>
+
+                <p>
+                    Nó được đề xuất bởi J. Allan Hobson và Robert McCarley
+                    vào năm 1977, góp phần mở rộng cách tiếp cận
+                    sinh học thần kinh đối với giấc mơ.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>05. Giấc mơ dưới góc nhìn phân tâm học</h2>
+
+            <p>
+                Trước khi khoa học thần kinh hiện đại phát triển,
+                nhiều nhà tâm lý học đã cố gắng tìm hiểu ý nghĩa
+                của giấc mơ thông qua đời sống tinh thần.
+            </p>
+
+            <div class="guide-person">
+                <strong>Sigmund Freud (1856–1939)</strong>
+
+                <p>
+                    Freud cho rằng giấc mơ có mối liên hệ với
+                    những mong muốn và xung đột vô thức.
+                    Trong tác phẩm "The Interpretation of Dreams",
+                    ông trình bày cách tiếp cận phân tích nội dung giấc mơ
+                    thông qua các khái niệm như nội dung hiển lộ
+                    và nội dung tiềm ẩn.
+                </p>
+
+                <p>
+                    Đây là một quan điểm có ảnh hưởng lớn trong
+                    lịch sử phân tâm học, nhưng nhiều giả thuyết
+                    của Freud không được xem là kết luận khoa học
+                    đã được chứng minh.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Carl Gustav Jung (1875–1961)</strong>
+
+                <p>
+                    Jung quan tâm đến biểu tượng trong giấc mơ
+                    và mối liên hệ của chúng với đời sống tâm lý.
+                    Ông phát triển những khái niệm như vô thức tập thể
+                    và nguyên mẫu (Archetypes).
+                </p>
+
+                <p>
+                    Cách diễn giải biểu tượng của Jung có giá trị
+                    trong lịch sử tư tưởng tâm lý học, nhưng không nên
+                    xem đó là phương pháp giải mã giấc mơ chính xác
+                    cho tất cả mọi người.
+                </p>
+            </div>
+
+            <div class="guide-highlight">
+                <p>
+                    Cần phân biệt giữa lý thuyết tâm lý học mang tính
+                    lịch sử và những kết luận được hỗ trợ bởi
+                    nghiên cứu thực nghiệm hiện đại.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>06. Một số hiện tượng liên quan đến giấc mơ</h2>
+
+            <div class="guide-concept">
+                <h3>Giấc mơ sáng suốt (Lucid Dream)</h3>
+
+                <p>
+                    Đây là hiện tượng người đang mơ nhận ra
+                    mình đang ở trong một giấc mơ.
+                    Một số người có thể nhận biết nội dung giấc mơ
+                    và đôi khi có mức độ kiểm soát nhất định
+                    đối với trải nghiệm đó.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Ác mộng (Nightmare)</h3>
+
+                <p>
+                    Ác mộng là những giấc mơ gây cảm giác sợ hãi
+                    hoặc khó chịu, đôi khi khiến người ngủ thức giấc
+                    và nhớ khá rõ nội dung.
+                </p>
+
+                <p>
+                    Ác mộng thỉnh thoảng xuất hiện không nhất thiết
+                    là dấu hiệu của một vấn đề sức khỏe.
+                    Tuy nhiên, nếu chúng xảy ra thường xuyên,
+                    ảnh hưởng đến giấc ngủ hoặc sinh hoạt,
+                    bạn nên trao đổi với người lớn đáng tin cậy
+                    và chuyên gia y tế.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiện tượng bóng đè (Sleep Paralysis)</h3>
+
+                <p>
+                    Đây là hiện tượng một người tạm thời không thể
+                    cử động hoặc nói chuyện khi vừa thức giấc
+                    hoặc trong lúc bắt đầu chìm vào giấc ngủ.
+                </p>
+
+                <p>
+                    Hiện tượng này có liên quan đến sự chuyển tiếp
+                    giữa trạng thái ngủ và thức, khi tình trạng
+                    giảm trương lực cơ của giấc ngủ REM
+                    còn tồn tại trong thời gian ngắn.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Giấc mơ lặp lại (Recurring Dreams)</h3>
+
+                <p>
+                    Đây là những giấc mơ có nội dung hoặc chủ đề
+                    tương tự nhau xuất hiện nhiều lần.
+                    Chúng có thể liên quan đến những trải nghiệm,
+                    mối quan tâm hoặc cảm xúc của một người,
+                    nhưng không có một cách giải thích cố định
+                    áp dụng cho tất cả trường hợp.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>07. Những hiểu lầm thường gặp</h2>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 1: Giấc mơ dự đoán tương lai</h3>
+
+                <p>
+                    Hiện chưa có bằng chứng khoa học đáng tin cậy
+                    cho thấy giấc mơ có khả năng dự đoán chính xác
+                    những sự kiện sẽ xảy ra trong tương lai.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 2: Mỗi biểu tượng đều có một ý nghĩa cố định</h3>
+
+                <p>
+                    Không có cơ sở khoa học để khẳng định
+                    một hình ảnh trong mơ luôn mang cùng một ý nghĩa
+                    đối với mọi người. Trải nghiệm cá nhân,
+                    ký ức và bối cảnh có thể khác nhau.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 3: Mơ thấy điều gì nghĩa là muốn điều đó</h3>
+
+                <p>
+                    Nội dung giấc mơ không nhất thiết phản ánh
+                    mong muốn thật sự của người mơ.
+                    Không nên dùng một giấc mơ đơn lẻ
+                    để kết luận về suy nghĩ hoặc tính cách của ai đó.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiểu lầm 4: Không nhớ giấc mơ nghĩa là không mơ</h3>
+
+                <p>
+                    Việc không nhớ giấc mơ sau khi thức dậy
+                    không chứng minh rằng bạn không có giấc mơ.
+                    Nhiều trải nghiệm trong lúc ngủ có thể
+                    không được lưu lại thành ký ức rõ ràng.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>08. Giấc mơ trong đời sống hằng ngày</h2>
+
+            <div class="guide-example">
+                <h3>Áp lực trước kỳ thi</h3>
+
+                <p>
+                    Một học sinh có thể mơ thấy mình đang bước vào
+                    phòng thi hoặc chưa hoàn thành bài kiểm tra.
+                    Giấc mơ này có thể liên quan đến những suy nghĩ
+                    và trải nghiệm gần đây, nhưng không có nghĩa
+                    nó dự báo kết quả kỳ thi.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Ký ức về một người bạn cũ</h3>
+
+                <p>
+                    Đôi khi chúng ta mơ thấy những người đã lâu
+                    không gặp. Não bộ có thể kết hợp ký ức cũ
+                    với những hình ảnh và trải nghiệm khác
+                    trong quá trình ngủ.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Những câu chuyện kỳ lạ</h3>
+
+                <p>
+                    Một giấc mơ có thể kết hợp nhiều địa điểm,
+                    nhân vật và sự kiện không liên quan.
+                    Điều này cho thấy trải nghiệm trong mơ
+                    không nhất thiết phải tuân theo logic
+                    mà chúng ta sử dụng khi tỉnh táo.
+                </p>
+            </div>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Giấc mơ có thể kỳ lạ, thú vị, đôi khi khiến chúng ta
+                suy nghĩ rất lâu sau khi thức dậy. Nhưng bạn không cần
+                phải tìm một lời giải thích bí ẩn cho mọi giấc mơ.
+            </p>
+
+            <p>
+                Nếu muốn, bạn có thể ghi lại những giấc mơ mình nhớ được
+                và quan sát xem gần đây bản thân đã trải qua
+                những sự kiện hoặc cảm xúc nào.
+                Hãy xem đó như một cách tìm hiểu trải nghiệm của mình,
+                chứ không phải công cụ chẩn đoán tâm lý hay dự đoán tương lai.
+            </p>
+
+            <p>
+                Đôi khi, điều đáng quan tâm không phải là giấc mơ
+                đang cố nói điều gì, mà là cách chúng ta chăm sóc
+                bản thân khi đang thức.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}

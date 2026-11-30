@@ -1,0 +1,514 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Tâm lý học nhận thức | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 03</div>
+
+        <h1>Tâm lý học nhận thức</h1>
+
+        <p>
+            Chúng ta ghi nhớ một sự kiện như thế nào? Vì sao có lúc
+            tập trung rất tốt, có lúc lại dễ bị phân tâm? Và điều gì
+            khiến con người đưa ra những quyết định khác nhau trước
+            cùng một tình huống? Tâm lý học nhận thức nghiên cứu
+            chính những quá trình ấy.
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Tâm lý học nhận thức là gì?</h2>
+
+            <p>
+                Tâm lý học nhận thức (Cognitive Psychology) là lĩnh vực
+                nghiên cứu các quá trình tinh thần tham gia vào việc
+                tiếp nhận, xử lý, lưu trữ và sử dụng thông tin.
+            </p>
+
+            <p>
+                Những quá trình này bao gồm tri giác, chú ý, trí nhớ,
+                ngôn ngữ, tư duy, tưởng tượng và giải quyết vấn đề.
+                Chúng giúp con người hiểu môi trường xung quanh,
+                học hỏi từ trải nghiệm và thích nghi với những tình huống mới.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Có thể xem nhận thức là quá trình con người
+                    tiếp nhận thông tin, diễn giải thông tin và sử dụng
+                    những gì đã biết để đưa ra phản ứng phù hợp.
+                </p>
+            </div>
+
+            <p>
+                Tâm lý học nhận thức phát triển mạnh từ giữa thế kỷ XX,
+                đặc biệt trong cuộc cách mạng nhận thức (Cognitive Revolution),
+                khi các nhà nghiên cứu ngày càng chú ý đến những quá trình
+                xử lý thông tin bên trong con người.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>02. Những quá trình nhận thức cốt lõi</h2>
+
+            <div class="guide-concept">
+                <h3>Tri giác (Perception)</h3>
+                <p>
+                    Tri giác là quá trình tổ chức và diễn giải thông tin
+                    cảm giác để chúng ta nhận biết các sự vật, hiện tượng
+                    xung quanh.
+                </p>
+                <p>
+                    Ví dụ: Khi nhìn thấy một vật có hình dạng quen thuộc,
+                    não bộ kết hợp thông tin về đường nét, màu sắc và
+                    bối cảnh để nhận diện vật đó.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Chú ý (Attention)</h3>
+                <p>
+                    Chú ý là quá trình tập trung nguồn lực nhận thức
+                    vào một hoặc một số thông tin nhất định, trong khi
+                    những thông tin khác có thể tạm thời ít được ưu tiên.
+                </p>
+                <p>
+                    Ví dụ: Khi đang đọc sách trong thư viện, bạn cố gắng
+                    tập trung vào nội dung dù xung quanh vẫn có tiếng
+                    nói chuyện hoặc tiếng bước chân.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Trí nhớ (Memory)</h3>
+                <p>
+                    Trí nhớ là khả năng mã hóa, lưu trữ và truy xuất
+                    thông tin. Đây là một trong những nền tảng quan trọng
+                    của quá trình học tập.
+                </p>
+
+                <p>
+                    <strong>Trí nhớ cảm giác (Sensory Memory):</strong>
+                    Lưu giữ thông tin cảm giác trong khoảng thời gian rất ngắn.
+                </p>
+
+                <p>
+                    <strong>Trí nhớ ngắn hạn (Short-term Memory):</strong>
+                    Duy trì một lượng thông tin trong thời gian ngắn.
+                </p>
+
+                <p>
+                    <strong>Trí nhớ làm việc (Working Memory):</strong>
+                    Giữ và xử lý thông tin tạm thời để thực hiện
+                    những nhiệm vụ như tính toán hoặc đọc hiểu.
+                </p>
+
+                <p>
+                    <strong>Trí nhớ dài hạn (Long-term Memory):</strong>
+                    Lưu trữ thông tin trong thời gian dài, từ kiến thức,
+                    kỹ năng đến những trải nghiệm cá nhân.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Tư duy (Thinking)</h3>
+                <p>
+                    Tư duy là quá trình sử dụng thông tin, khái niệm
+                    và kinh nghiệm để phân tích, so sánh, suy luận
+                    và giải quyết vấn đề.
+                </p>
+                <p>
+                    Tư duy không chỉ xuất hiện trong những bài toán phức tạp.
+                    Việc lựa chọn cách học, lên kế hoạch hoặc cân nhắc
+                    trước một quyết định đều có sự tham gia của tư duy.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Ngôn ngữ (Language)</h3>
+                <p>
+                    Ngôn ngữ là hệ thống ký hiệu giúp con người biểu đạt,
+                    tiếp nhận và trao đổi thông tin.
+                </p>
+                <p>
+                    Ngôn ngữ có mối liên hệ chặt chẽ với tư duy,
+                    trí nhớ và quá trình học tập.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>03. Thiên kiến nhận thức</h2>
+
+            <p>
+                Thiên kiến nhận thức (Cognitive Bias) là những khuynh hướng
+                trong cách xử lý thông tin có thể khiến việc đánh giá
+                hoặc đưa ra quyết định bị lệch khỏi một cách nhìn khách quan.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Thiên kiến xác nhận (Confirmation Bias)</h3>
+                <p>
+                    Xu hướng chú ý, tìm kiếm hoặc ghi nhớ những thông tin
+                    ủng hộ quan điểm sẵn có, trong khi ít chú ý đến
+                    những bằng chứng trái chiều.
+                </p>
+                <p>
+                    Ví dụ: Một người tin rằng mình luôn học kém môn Toán
+                    nên chỉ nhớ những lần làm sai, mà ít để ý đến
+                    những lần đã tiến bộ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiệu ứng hào quang (Halo Effect)</h3>
+                <p>
+                    Một ấn tượng nổi bật về một người có thể ảnh hưởng
+                    đến cách chúng ta đánh giá những đặc điểm khác của họ.
+                </p>
+                <p>
+                    Ví dụ: Vì một bạn học sinh nói chuyện rất tự tin,
+                    người khác có thể mặc định rằng bạn ấy cũng giỏi
+                    trong mọi lĩnh vực.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Hiệu ứng mỏ neo (Anchoring Effect)</h3>
+                <p>
+                    Thông tin đầu tiên được tiếp nhận đôi khi trở thành
+                    điểm tham chiếu, ảnh hưởng đến những đánh giá tiếp theo.
+                </p>
+                <p>
+                    Ví dụ: Khi nghe một mức giá ban đầu rất cao,
+                    một mức giá thấp hơn sau đó có thể khiến chúng ta
+                    cảm thấy hợp lý hơn dù chưa thực sự biết giá trị
+                    của món hàng.
+                </p>
+            </div>
+
+            <div class="guide-highlight">
+                <p>
+                    Nhận biết thiên kiến không có nghĩa là con người
+                    có thể loại bỏ hoàn toàn chúng. Điều quan trọng là
+                    học cách kiểm tra thông tin, xem xét bằng chứng
+                    và cân nhắc nhiều góc nhìn trước khi kết luận.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Những nhà nghiên cứu tiêu biểu</h2>
+
+            <div class="guide-person">
+                <strong>Jean Piaget (1896–1980)</strong>
+                <p>
+                    Nhà tâm lý học người Thụy Sĩ nổi tiếng với lý thuyết
+                    về sự phát triển nhận thức ở trẻ em. Ông nghiên cứu
+                    cách trẻ xây dựng và thay đổi hiểu biết về thế giới
+                    qua từng giai đoạn phát triển.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Ulric Neisser (1928–2012)</strong>
+                <p>
+                    Nhà tâm lý học người Mỹ, thường được xem là một trong
+                    những nhân vật quan trọng trong sự hình thành
+                    tâm lý học nhận thức hiện đại.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Daniel Kahneman (1934–2024)</strong>
+                <p>
+                    Nhà tâm lý học và kinh tế học người Mỹ gốc Israel,
+                    nổi tiếng với nghiên cứu về phán đoán, ra quyết định
+                    và những sai lệch trong suy nghĩ của con người.
+                    Ông nhận giải Nobel Kinh tế năm 2002.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Elizabeth Loftus (1944–)</strong>
+                <p>
+                    Nhà tâm lý học người Mỹ có nhiều nghiên cứu nổi bật
+                    về trí nhớ và tính dễ bị tác động của ký ức.
+                    Công trình của bà góp phần cho thấy ký ức không phải
+                    lúc nào cũng là bản ghi hoàn toàn chính xác
+                    về những gì đã xảy ra.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>05. Tâm lý học nhận thức trong đời sống</h2>
+
+            <div class="guide-example">
+                <h3>Trong học tập</h3>
+                <p>
+                    Khi học một kiến thức mới, việc tự giải thích lại
+                    bằng ngôn ngữ của mình và liên hệ với kiến thức cũ
+                    có thể giúp quá trình ghi nhớ và hiểu bài hiệu quả hơn.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong sử dụng mạng xã hội</h3>
+                <p>
+                    Khi liên tục nhìn thấy những bài đăng có cùng một
+                    quan điểm, chúng ta có thể dễ nghĩ rằng hầu hết mọi
+                    người đều đồng ý với quan điểm ấy. Vì vậy, cần
+                    chủ động tiếp cận nhiều nguồn thông tin khác nhau.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Trong giao tiếp</h3>
+                <p>
+                    Một câu nói có thể được hiểu theo nhiều cách khác nhau
+                    tùy vào trải nghiệm, kỳ vọng và trạng thái cảm xúc
+                    của người nghe. Vì thế, hỏi lại để làm rõ đôi khi
+                    tốt hơn việc vội vàng suy đoán ý định của người khác.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>06. Làm thế nào để tư duy hiệu quả hơn?</h2>
+
+            <div class="guide-concept">
+                <h3>Kiểm tra nguồn thông tin</h3>
+                <p>
+                    Không nên tiếp nhận một thông tin chỉ vì nó xuất hiện
+                    nhiều lần hoặc được nhiều người chia sẻ.
+                    Hãy xem xét nguồn gốc và bằng chứng đi kèm.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Đặt câu hỏi ngược lại</h3>
+                <p>
+                    Thử tự hỏi: "Có bằng chứng nào cho thấy mình có thể
+                    đang sai không?" Câu hỏi này giúp chúng ta xem xét
+                    vấn đề từ nhiều phía.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Không vội kết luận</h3>
+                <p>
+                    Khi có quá ít dữ kiện, hãy chấp nhận rằng mình
+                    chưa đủ thông tin để đưa ra nhận định chắc chắn.
+                </p>
+            </div>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Bộ não giúp chúng ta học hỏi, ghi nhớ và hiểu thế giới,
+                nhưng cách chúng ta suy nghĩ không phải lúc nào cũng
+                hoàn toàn chính xác.
+            </p>
+
+            <p>
+                Đôi khi, điều quan trọng không phải là suy nghĩ thật nhanh
+                hay luôn có câu trả lời ngay lập tức. Đó là biết dừng lại,
+                kiểm tra thông tin, chấp nhận những góc nhìn khác biệt
+                và sẵn sàng thay đổi khi có bằng chứng mới.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}

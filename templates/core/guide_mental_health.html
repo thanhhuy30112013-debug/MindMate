@@ -1,0 +1,684 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Chăm sóc sức khỏe tinh thần | MindMate{% endblock %}
+
+{% block content %}
+
+<style>
+.guide-detail-page {
+    background: #f7f4ee;
+    color: #443b33;
+    min-height: 100vh;
+    padding: 55px 24px 85px;
+}
+
+.guide-detail-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.guide-detail-hero {
+    padding: 45px 50px;
+    background: #e9e2d7;
+    border-radius: 24px;
+    margin-bottom: 45px;
+}
+
+.guide-detail-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #887b6c;
+    font-weight: 700;
+}
+
+.guide-detail-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #443b33;
+}
+
+.guide-detail-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71675c;
+    max-width: 700px;
+}
+
+.guide-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #847666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.guide-back:hover {
+    color: #443b33;
+}
+
+.guide-article section {
+    margin-bottom: 42px;
+}
+
+.guide-article h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #514438;
+}
+
+.guide-article h3 {
+    font-size: 17px;
+    color: #665746;
+    margin: 25px 0 10px;
+}
+
+.guide-article p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #716960;
+    margin-bottom: 14px;
+}
+
+.guide-concept {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-concept h3 {
+    margin-top: 0;
+}
+
+.guide-highlight {
+    background: #e8e1d6;
+    border-left: 4px solid #a18e78;
+    border-radius: 0 14px 14px 0;
+    padding: 23px 25px;
+    margin: 25px 0;
+}
+
+.guide-highlight p {
+    margin: 0;
+    color: #62574b;
+}
+
+.guide-person {
+    background: #fffdf9;
+    border: 1px solid #e9e2d8;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin: 13px 0;
+}
+
+.guide-person strong {
+    display: block;
+    color: #514438;
+    margin-bottom: 8px;
+}
+
+.guide-example {
+    background: #eee9e0;
+    border-radius: 16px;
+    padding: 23px;
+    margin: 15px 0;
+}
+
+.guide-closing {
+    padding: 35px;
+    background: #e4ddd1;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.guide-closing h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #514438;
+}
+
+.guide-closing p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #71675c;
+}
+
+.guide-note {
+    background: #f0e8dc;
+    border: 1px solid #ded1c0;
+    padding: 22px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.guide-note strong {
+    color: #655442;
+}
+
+@media(max-width: 600px) {
+    .guide-detail-page {
+        padding: 30px 16px 60px;
+    }
+
+    .guide-detail-hero {
+        padding: 30px 24px;
+    }
+
+    .guide-article h2 {
+        font-size: 25px;
+    }
+
+    .guide-closing {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="guide-detail-page">
+<div class="guide-detail-container">
+
+    <a href="{% url 'guide' %}" class="guide-back">
+        ← Quay lại MindGuide
+    </a>
+
+    <header class="guide-detail-hero">
+        <div class="eyebrow">MINDGUIDE · CHỦ ĐỀ 08</div>
+
+        <h1>Khi tâm lý không ổn:<br>Mình nên làm gì?</h1>
+
+        <p>
+            Ai cũng có thể trải qua những giai đoạn căng thẳng,
+            mệt mỏi hoặc mất phương hướng.
+            Điều quan trọng không phải là luôn cảm thấy tích cực,
+            mà là biết lắng nghe bản thân và tìm kiếm sự hỗ trợ
+            khi cần thiết.
+        </p>
+    </header>
+
+
+    <article class="guide-article">
+
+        <section>
+            <h2>01. Sức khỏe tinh thần là gì?</h2>
+
+            <p>
+                Sức khỏe tinh thần (Mental Health) là trạng thái
+                sức khỏe liên quan đến cảm xúc, suy nghĩ và khả năng
+                ứng phó với những tình huống trong cuộc sống.
+            </p>
+
+            <p>
+                Nó ảnh hưởng đến cách chúng ta học tập,
+                làm việc, xây dựng các mối quan hệ,
+                đưa ra quyết định và đối diện với khó khăn.
+            </p>
+
+            <p>
+                Sức khỏe tinh thần không đơn giản là không mắc
+                một rối loạn tâm thần nào. Một người vẫn có thể
+                gặp căng thẳng hoặc khó khăn trong cuộc sống
+                và cần được quan tâm, hỗ trợ.
+            </p>
+
+            <div class="guide-highlight">
+                <p>
+                    Chăm sóc sức khỏe tinh thần cũng quan trọng
+                    như chăm sóc sức khỏe thể chất.
+                    Không cần phải đợi đến khi mọi chuyện trở nên
+                    nghiêm trọng mới bắt đầu quan tâm đến bản thân.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>02. Những khó khăn tâm lý thường gặp ở học sinh</h2>
+
+            <div class="guide-concept">
+                <h3>Căng thẳng học tập (Academic Stress)</h3>
+
+                <p>
+                    Áp lực điểm số, kỳ thi, kỳ vọng từ gia đình
+                    hoặc khối lượng bài tập có thể khiến học sinh
+                    cảm thấy quá tải.
+                </p>
+
+                <p>
+                    Căng thẳng ở mức độ nhất định có thể thúc đẩy
+                    sự tập trung, nhưng kéo dài và không được
+                    giải quyết phù hợp có thể ảnh hưởng đến
+                    sức khỏe và sinh hoạt.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Lo âu (Anxiety)</h3>
+
+                <p>
+                    Lo lắng là phản ứng thường gặp khi con người
+                    đối diện với những điều chưa chắc chắn
+                    hoặc tình huống quan trọng.
+                </p>
+
+                <p>
+                    Tuy nhiên, khi cảm giác lo lắng kéo dài,
+                    xuất hiện quá thường xuyên hoặc ảnh hưởng
+                    đáng kể đến học tập và sinh hoạt,
+                    người trải qua nên được quan tâm và hỗ trợ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Cảm giác cô đơn (Loneliness)</h3>
+
+                <p>
+                    Cô đơn không nhất thiết đồng nghĩa với việc
+                    không có bạn bè. Một người có thể ở giữa đám đông
+                    nhưng vẫn cảm thấy không được thấu hiểu
+                    hoặc thiếu sự kết nối.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Khó khăn trong các mối quan hệ</h3>
+
+                <p>
+                    Mâu thuẫn với bạn bè, áp lực từ gia đình,
+                    bị hiểu lầm hoặc gặp khó khăn trong giao tiếp
+                    có thể ảnh hưởng đến cảm xúc và sự tự tin.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Mệt mỏi và mất động lực</h3>
+
+                <p>
+                    Có những giai đoạn học sinh cảm thấy khó tập trung,
+                    thiếu hứng thú với hoạt động thường ngày
+                    hoặc không biết bắt đầu từ đâu.
+                    Những biểu hiện này có thể xuất phát từ nhiều
+                    nguyên nhân khác nhau và cần được nhìn nhận
+                    trong bối cảnh cụ thể.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>03. Khi nào nên chú ý đến sức khỏe tinh thần?</h2>
+
+            <p>
+                Một số thay đổi trong cảm xúc và hành vi có thể
+                là tín hiệu cho thấy một người đang gặp khó khăn
+                và cần được quan tâm.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Thay đổi trong cảm xúc</h3>
+
+                <p>
+                    Cảm thấy buồn bã, lo lắng, dễ cáu gắt
+                    hoặc mất hứng thú trong một khoảng thời gian.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Thay đổi trong sinh hoạt</h3>
+
+                <p>
+                    Khó ngủ, ngủ không ngon, thay đổi thói quen ăn uống
+                    hoặc thường xuyên cảm thấy thiếu năng lượng.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Thay đổi trong học tập và giao tiếp</h3>
+
+                <p>
+                    Khó tập trung, kết quả học tập thay đổi rõ rệt,
+                    né tránh giao tiếp hoặc không còn muốn tham gia
+                    những hoạt động từng yêu thích.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Khó khăn trong việc ứng phó</h3>
+
+                <p>
+                    Cảm thấy những vấn đề thường ngày trở nên
+                    quá sức hoặc không biết cách giải quyết
+                    dù đã cố gắng.
+                </p>
+            </div>
+
+            <div class="guide-note">
+                <strong>Lưu ý quan trọng:</strong>
+
+                <p>
+                    Những biểu hiện trên không tự động chứng minh
+                    một người mắc rối loạn tâm thần.
+                    Chúng có thể liên quan đến nhiều yếu tố
+                    như sức khỏe thể chất, hoàn cảnh sống,
+                    áp lực học tập hoặc những trải nghiệm cá nhân.
+                </p>
+
+                <p>
+                    Chỉ chuyên gia có chuyên môn mới có thể
+                    đánh giá và đưa ra nhận định phù hợp.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>04. Những cách chăm sóc sức khỏe tinh thần</h2>
+
+            <div class="guide-concept">
+                <h3>1. Duy trì giấc ngủ phù hợp</h3>
+
+                <p>
+                    Giấc ngủ có vai trò quan trọng đối với trí nhớ,
+                    khả năng tập trung, điều hòa cảm xúc
+                    và sức khỏe tổng thể.
+                </p>
+
+                <p>
+                    Hãy cố gắng duy trì giờ ngủ và giờ thức tương đối
+                    ổn định, đồng thời tạo môi trường nghỉ ngơi
+                    thoải mái.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>2. Vận động cơ thể</h3>
+
+                <p>
+                    Đi bộ, đạp xe, chơi thể thao hoặc vận động nhẹ
+                    là những cách giúp cơ thể duy trì sức khỏe
+                    và có thể hỗ trợ cải thiện tâm trạng.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>3. Chia sẻ cảm xúc</h3>
+
+                <p>
+                    Trò chuyện với người mà bạn tin tưởng
+                    có thể giúp giảm cảm giác phải đối diện
+                    với khó khăn một mình.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>4. Sắp xếp công việc hợp lý</h3>
+
+                <p>
+                    Chia nhiệm vụ lớn thành những phần nhỏ,
+                    xác định việc cần ưu tiên và dành thời gian
+                    nghỉ ngơi có thể giúp giảm cảm giác quá tải.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>5. Dành thời gian cho hoạt động tích cực</h3>
+
+                <p>
+                    Đọc sách, nghe nhạc, vẽ tranh, chăm sóc cây,
+                    chơi thể thao hoặc tham gia hoạt động yêu thích
+                    có thể tạo ra những khoảng nghỉ cần thiết
+                    trong cuộc sống.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>6. Giới hạn những tác động tiêu cực từ mạng xã hội</h3>
+
+                <p>
+                    Việc liên tục tiếp xúc với thông tin tiêu cực,
+                    tranh cãi hoặc so sánh bản thân với người khác
+                    có thể ảnh hưởng đến tâm trạng.
+                </p>
+
+                <p>
+                    Hãy chủ động lựa chọn nội dung phù hợp
+                    và dành thời gian cho những hoạt động ngoài màn hình.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>05. Khi nào nên tìm kiếm sự hỗ trợ?</h2>
+
+            <p>
+                Không phải mọi khó khăn đều có thể giải quyết
+                chỉ bằng việc tự điều chỉnh thói quen.
+                Đôi khi, việc tìm kiếm sự giúp đỡ là lựa chọn
+                cần thiết và hoàn toàn bình thường.
+            </p>
+
+            <div class="guide-example">
+                <h3>Khi khó khăn kéo dài</h3>
+
+                <p>
+                    Nếu cảm giác buồn bã, lo lắng hoặc căng thẳng
+                    tiếp tục xuất hiện và ảnh hưởng đến sinh hoạt,
+                    bạn nên chia sẻ với người đáng tin cậy.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Khi việc học và cuộc sống bị ảnh hưởng</h3>
+
+                <p>
+                    Nếu bạn gặp khó khăn trong việc đến trường,
+                    tập trung học tập, ngủ nghỉ hoặc duy trì
+                    các mối quan hệ, hãy tìm kiếm sự hỗ trợ.
+                </p>
+            </div>
+
+            <div class="guide-example">
+                <h3>Khi cảm thấy không thể tự giải quyết</h3>
+
+                <p>
+                    Bạn không cần phải chờ đến khi vấn đề trở nên
+                    nghiêm trọng. Chủ động tìm sự giúp đỡ sớm
+                    có thể giúp bạn hiểu rõ tình hình
+                    và có hướng giải quyết phù hợp.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>06. Có thể tìm sự giúp đỡ ở đâu?</h2>
+
+            <div class="guide-person">
+                <strong>Gia đình và người thân đáng tin cậy</strong>
+
+                <p>
+                    Cha mẹ, anh chị hoặc người thân có thể là
+                    những người đầu tiên lắng nghe và hỗ trợ bạn.
+                    Bạn có thể bắt đầu bằng việc chia sẻ rằng
+                    mình đang gặp khó khăn và cần được lắng nghe.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Giáo viên và nhân viên tư vấn học đường</strong>
+
+                <p>
+                    Giáo viên chủ nhiệm, nhân viên tư vấn học đường
+                    hoặc một người lớn đáng tin cậy tại trường
+                    có thể giúp bạn tìm hướng giải quyết
+                    và kết nối với nguồn hỗ trợ phù hợp.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Chuyên gia tâm lý và nhân viên y tế</strong>
+
+                <p>
+                    Chuyên gia có chuyên môn có thể lắng nghe,
+                    đánh giá những khó khăn và hỗ trợ bạn
+                    bằng các phương pháp phù hợp.
+                    Khi cần thiết, họ có thể phối hợp với
+                    bác sĩ hoặc cơ sở y tế.
+                </p>
+            </div>
+
+            <div class="guide-person">
+                <strong>Đường dây hỗ trợ trẻ em 111</strong>
+
+                <p>
+                    Tổng đài điện thoại quốc gia bảo vệ trẻ em 111
+                    là kênh tiếp nhận thông tin và hỗ trợ trẻ em
+                    khi gặp những vấn đề liên quan đến an toàn,
+                    bảo vệ và quyền trẻ em.
+                </p>
+
+                <p>
+                    Đây không phải dịch vụ chẩn đoán hoặc điều trị
+                    sức khỏe tâm thần.
+                </p>
+            </div>
+
+            <div class="guide-note">
+                <strong>Nếu bạn đang gặp nguy hiểm hoặc cần trợ giúp ngay:</strong>
+
+                <p>
+                    Hãy tìm đến một người lớn đáng tin cậy ngay lập tức
+                    và nhờ họ liên hệ cơ sở y tế hoặc dịch vụ khẩn cấp
+                    phù hợp. Đừng cố gắng tự xử lý một mình.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>07. Vai trò của môi trường xung quanh</h2>
+
+            <p>
+                Sức khỏe tinh thần không chỉ phụ thuộc vào
+                bản thân mỗi người. Gia đình, nhà trường,
+                bạn bè và cộng đồng đều có ảnh hưởng
+                đến cảm giác an toàn và sự phát triển tâm lý.
+            </p>
+
+            <div class="guide-concept">
+                <h3>Gia đình</h3>
+
+                <p>
+                    Lắng nghe, tôn trọng cảm xúc và hạn chế
+                    áp đặt kỳ vọng quá mức có thể giúp trẻ cảm thấy
+                    được thấu hiểu và an toàn khi chia sẻ.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Nhà trường</h3>
+
+                <p>
+                    Một môi trường học tập tích cực cần hạn chế
+                    bạo lực học đường, khuyến khích sự tôn trọng
+                    và tạo điều kiện để học sinh tiếp cận
+                    hoạt động tư vấn khi cần.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>Bạn bè</h3>
+
+                <p>
+                    Biết lắng nghe, không chế giễu cảm xúc
+                    và không lan truyền những câu chuyện riêng tư
+                    là những cách thiết thực để hỗ trợ nhau.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>08. Một số quan niệm cần thay đổi</h2>
+
+            <div class="guide-concept">
+                <h3>"Buồn bã là yếu đuối"</h3>
+
+                <p>
+                    Buồn bã là một trải nghiệm cảm xúc bình thường.
+                    Việc thừa nhận cảm xúc và tìm kiếm sự hỗ trợ
+                    thể hiện khả năng chăm sóc bản thân.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>"Chỉ cần suy nghĩ tích cực là đủ"</h3>
+
+                <p>
+                    Suy nghĩ tích cực có thể hữu ích,
+                    nhưng không thay thế được sự hỗ trợ chuyên môn
+                    khi một người đang gặp khó khăn đáng kể.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>"Đi tư vấn tâm lý nghĩa là có vấn đề nghiêm trọng"</h3>
+
+                <p>
+                    Tư vấn tâm lý cũng có thể giúp con người
+                    hiểu bản thân, cải thiện kỹ năng ứng phó
+                    và giải quyết những khó khăn trong cuộc sống.
+                </p>
+            </div>
+
+            <div class="guide-concept">
+                <h3>"Mình phải tự giải quyết mọi chuyện"</h3>
+
+                <p>
+                    Không ai cần phải đối diện với mọi khó khăn
+                    một mình. Tìm kiếm sự giúp đỡ là một lựa chọn
+                    bình thường và đáng được tôn trọng.
+                </p>
+            </div>
+        </section>
+
+
+        <section class="guide-closing">
+            <h2>Góc dành cho bạn</h2>
+
+            <p>
+                Sẽ có những ngày mọi thứ diễn ra không như mong đợi.
+                Bạn có thể cảm thấy mệt mỏi, mất phương hướng
+                hoặc không biết phải bắt đầu từ đâu.
+                Điều đó không có nghĩa bạn kém cỏi hay thất bại.
+            </p>
+
+            <p>
+                Hãy cho bản thân thời gian, tìm một người đủ tin cậy
+                để chia sẻ và đừng ngại tìm kiếm sự hỗ trợ
+                khi cảm thấy cần thiết.
+            </p>
+
+            <p>
+                Chăm sóc sức khỏe tinh thần không phải là hành trình
+                chỉ dành cho những người đang gặp khó khăn.
+                Đó là một phần của việc học cách sống,
+                hiểu bản thân và xây dựng một cuộc sống lành mạnh hơn.
+            </p>
+        </section>
+
+    </article>
+
+</div>
+</div>
+
+{% endblock %}
